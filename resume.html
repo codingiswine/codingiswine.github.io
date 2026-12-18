@@ -34,9 +34,9 @@ footer{padding:32px 0 64px}
 @media(max-width:700px){section{grid-template-columns:1fr;gap:12px}h1{font-size:36px}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:10px}.line{flex-wrap:wrap;gap:0 16px}}
 @page{size:A4;margin:14mm}
 @media print{
- body{background:#fff;font-size:10pt;line-height:1.5}nav,footer{display:none}.w{max-width:none;padding:0}header{padding:0}
+ body{background:#fff;font-size:9.6pt;line-height:1.45}nav,footer{display:none}.w{max-width:none;padding:0}header{padding:0}
  h1{font-size:22pt}.lead{font-size:12pt}h2{font-size:11.5pt}h3{font-size:11pt}small{font-size:9.5pt}
- section{grid-template-columns:27mm 1fr;gap:6mm;padding:4mm 0 0;margin-top:4mm;border-top-width:1px}
+ section{grid-template-columns:30mm 1fr;gap:5mm;padding:4mm 0 0;margin-top:4mm;border-top-width:1px}
  .item,.line,li{break-inside:avoid}h3{break-after:avoid}dl{gap:3px 12px;break-inside:avoid}.item+.item{margin-top:4mm}li{margin-bottom:2px}.line{padding:3px 0}
 }
 .me{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:.02em;margin-right:auto}.me img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--on)}
@@ -55,12 +55,13 @@ footer{padding:32px 0 64px}
 <p class="contact"><a href="mailto:codingiswine@gmail.com">codingiswine@gmail.com</a><a href="https://github.com/codingiswine">github.com/codingiswine</a><a href="https://www.linkedin.com/in/darknight">linkedin.com/in/darknight</a></p>
 </header>
 
-<section><h2>핵심 성과</h2><ul class="num" style="margin-top:0">
-<li>한 명 기준 하루 약 6시간 걸리던 운영 업무를 <b>30분</b>으로 단축, 퇴사 후에도 사내에서 사용 중</li>
-<li>법령 챗봇 Law11의 외부 평가셋 Top-3 정확도 <b>40.9% → 69.7%</b> (시험용 66건)</li>
-<li>전력 사용량 예측 오차(MAPE) <b>9.72% → 4.83%</b> (퇴사 후 재정리 기준)</li>
-<li>5개월간 서로 다른 분야의 AI PoC <b>4건</b>을 1인 기획·제안·설계·개발</li>
-<li>두 인턴십 모두에서 <b>정규직 제안</b></li>
+<section><h2>Key<br>Achievements</h2><ul class="num" style="margin-top:0">
+<li><b>AI 서비스 개발</b> LLM·RAG 기반 법령 질의응답 서비스 Law11을 기획부터 개발, AWS EC2 배포 테스트까지 1인 수행</li>
+<li><b>품질 검증</b> 골든셋 정답 오류 13건 교정 후 Top-3 40.0% → 96.7%(벡터 검색 단독), 외부 평가셋 95건을 구축해 시험용 66건 기준 Top-3 <b>40.9% → 69.7%</b></li>
+<li><b>시계열 예측</b> 기상 데이터를 반영한 SARIMAX로 전력 사용량 예측 오차(MAPE) <b>9.72% → 4.83%</b>(퇴사 후 재정리 기준), 여름 피크 과소예측 위험까지 따져 모델 선택</li>
+<li><b>업무 자동화 · 대시보드</b> 한 명 기준 하루 약 6시간 걸리던 운영 업무를 <b>30분</b>으로 단축, 유입/전환 데이터를 웹 대시보드로 구축, 비개발자 동료에게 이관해 퇴사 후에도 사내 사용 중</li>
+<li><b>AI PoC</b> 고객사와 대기업의 어려움, 자사 신사업 구상을 바탕으로 서로 다른 분야의 AI PoC <b>4건</b>을 5개월간 1인 기획·제안·설계·개발</li>
+<li><b>LLM 보안</b> 외부 텍스트가 프롬프트에 들어가는 <b>5곳</b>에 인젝션 완화 적용, 다른 사용자의 대화 목록이 보이던 API와 저장형 XSS 차단</li>
 </ul></section>
 
 <section><h2>경력</h2><div>
