@@ -1,0 +1,77 @@
+<svg width="1300" height="680" viewBox="0 0 1300 680" xmlns="http://www.w3.org/2000/svg" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1300" height="680" fill="#ffffff"/>
+  <text x="650" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">스마트인재개발원(에이아이캠퍼스) 운영 자동화 + 대시보드 — 전체 아키텍처</text>
+
+  <!-- LMS 자동화 -->
+  <rect x="60" y="80" width="560" height="330" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="80" y="108" font-size="14.5" font-weight="700" fill="#1e40af">LMS 운영 자동화 (자동화.py 등)</text>
+
+  <rect x="90" y="130" width="220" height="50" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="200" y="160" text-anchor="middle" font-size="12.5" fill="#0f172a">담당자 입력 (강의 정보)</text>
+
+  <line x1="200" y1="180" x2="200" y2="205" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <rect x="90" y="205" width="220" height="55" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="200" y="228" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Selenium 자동 조작</text>
+  <text x="200" y="246" text-anchor="middle" font-size="10.5" fill="#64748b">강의개설·등록·시험·과제·공지</text>
+
+  <line x1="200" y1="260" x2="200" y2="285" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <rect x="90" y="285" width="220" height="50" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="200" y="315" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">LMS 관리자 페이지</text>
+
+  <rect x="350" y="150" width="240" height="55" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="470" y="173" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">gspread (진도율)</text>
+  <text x="470" y="191" text-anchor="middle" font-size="10.5" fill="#64748b">구글 시트 자동 반영</text>
+
+  <rect x="350" y="230" width="240" height="55" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="470" y="253" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">쪽지.py</text>
+  <text x="470" y="271" text-anchor="middle" font-size="10.5" fill="#64748b">과제 피드백 쪽지 자동 발송</text>
+
+  <rect x="350" y="295" width="240" height="55" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="470" y="318" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">디버그/ 자동 캡처</text>
+  <text x="470" y="336" text-anchor="middle" font-size="10.5" fill="#64748b">문제·과제 등록 실패 시 PNG·HTML 저장</text>
+
+  <rect x="90" y="360" width="500" height="35" rx="6" fill="#1e3a8a"/>
+  <text x="340" y="384" text-anchor="middle" font-size="12.5" fill="#ffffff" font-weight="700">업무 시간 6시간 → 30분 (3인 → 1인)</text>
+
+  <!-- KDC 대시보드 -->
+  <rect x="660" y="80" width="580" height="330" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="680" y="108" font-size="14.5" font-weight="700" fill="#15803d">KDC(K-디지털 기초역량훈련) 유입/전환 대시보드 (smhrd_board)</text>
+
+  <rect x="690" y="130" width="240" height="55" rx="7" fill="#ffffff" stroke="#86efac" stroke-width="1.3"/>
+  <text x="810" y="153" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Google 스프레드시트</text>
+  <text x="810" y="171" text-anchor="middle" font-size="10.5" fill="#64748b">유입/전환 원본 데이터 (신규 설계)</text>
+
+  <line x1="810" y1="185" x2="810" y2="210" stroke="#16a34a" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <rect x="690" y="210" width="240" height="80" rx="7" fill="#ffffff" stroke="#86efac" stroke-width="1.3"/>
+  <text x="810" y="233" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Apps Script (code.gs)</text>
+  <text x="810" y="251" text-anchor="middle" font-size="10.5" fill="#64748b">과정명 통일 · 날짜 파싱</text>
+  <text x="810" y="267" text-anchor="middle" font-size="10.5" fill="#64748b">연령대 변환 · 재유입자 판별</text>
+
+  <line x1="810" y1="290" x2="810" y2="315" stroke="#16a34a" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <rect x="690" y="315" width="240" height="60" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="810" y="340" text-anchor="middle" font-size="12" font-weight="600" fill="#14532d">웹 대시보드 (Chart.js)</text>
+  <text x="810" y="358" text-anchor="middle" font-size="10.5" fill="#166534">접속 시 최신 조회 · 추이 · 효율 매트릭스</text>
+
+  <rect x="970" y="230" width="240" height="60" rx="7" fill="#ffffff" stroke="#86efac" stroke-width="1.3"/>
+  <text x="1090" y="253" text-anchor="middle" font-size="11.5" fill="#334155">기존: 시트 직접 열어</text>
+  <text x="1090" y="271" text-anchor="middle" font-size="11.5" fill="#334155">매번 수동 필터링·집계</text>
+
+  <line x1="970" y1="260" x2="930" y2="260" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="1090" y="300" text-anchor="middle" font-size="10.5" fill="#dc2626" font-weight="600">→ 대시보드로 제거된 절차</text>
+
+  <!-- Result -->
+  <rect x="60" y="440" width="1180" height="90" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.3"/>
+  <text x="80" y="468" font-size="13.5" font-weight="700" fill="#9a3412">공통 문제 패턴</text>
+  <text x="80" y="492" font-size="12" fill="#7c2d12">두 시스템 모두 "데이터/업무가 일기처럼 쌓이기만 하고 활용되지 않는" 동일한 문제 — 자동화(입력 절차)와 대시보드(조회 절차) 양쪽에서 반복 수작업을 제거</text>
+  <text x="80" y="512" font-size="12" fill="#7c2d12">기존엔 담당자 세 명이 나눠 수동 처리해야 했던 흐름을, 각각 30분 이하 실행 · 접속 시 최신 조회로 전환</text>
+</svg>
