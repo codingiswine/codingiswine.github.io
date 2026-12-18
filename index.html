@@ -62,11 +62,13 @@ article{padding:24px 20px;margin-bottom:64px}article h3{font-size:25px}h2{margin
 @media print{.notice{display:none}}
 .kah{margin:0 0 20px}
 .ka{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.ka div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--on);border-radius:10px;padding:22px 22px 18px}
+.ka a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--on);border-radius:10px;padding:20px 22px 18px;transition:transform .15s,box-shadow .15s}
+.ka a:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(10,107,78,.12)}
 .ka b{font-size:14px;color:var(--on);letter-spacing:.02em}
-.ka strong{display:block;font-size:34px;line-height:1.2;letter-spacing:-.03em;margin:6px 0 10px;color:var(--on)}
+.ka strong{display:block;font-size:34px;line-height:1.2;letter-spacing:-.03em;margin:6px 0 6px;color:var(--on)}
 .ka s{text-decoration:none;color:var(--sub);font-size:20px;font-weight:600}
-.ka p{margin:0;font-size:15px;color:var(--sub);line-height:1.6}
+.ka span{font-size:15px;color:var(--sub)}.ka span::after{content:" →";color:var(--on);font-weight:700}
+[id^="k-"]:target{background:#dff1e8;box-shadow:0 0 0 6px #dff1e8;border-radius:4px;transition:background 1s}
 @media(max-width:980px){.ka{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.ka{grid-template-columns:1fr}.ka strong{font-size:30px}}
 </style>
@@ -81,30 +83,30 @@ article{padding:24px 20px;margin-bottom:64px}article h3{font-size:25px}h2{margin
 <a class="btn p" href="#work">프로젝트 보기</a><a class="btn" href="resume.html">이력서</a><a class="btn" href="https://github.com/codingiswine">GitHub</a>
 </header>
 <section aria-labelledby="ka"><h2 id="ka" class="kah">Key Achievements</h2><div class="ka">
-<div><b>AI 서비스 개발</b><strong>1인 개발</strong><p>LLM·RAG 기반 법령 질의응답 서비스 Law11을 기획부터 개발, AWS EC2 배포 테스트까지 혼자 수행</p></div>
-<div><b>품질 검증</b><strong><s>40.9% →</s> 69.7%</strong><p>외부 평가셋 95건을 구축해 시험용 66건 기준 Top-3 향상. 골든셋 정답 오류 13건 교정 후 벡터 검색 단독 40.0% → 96.7%</p></div>
-<div><b>시계열 예측</b><strong><s>9.72% →</s> 4.83%</strong><p>기상 데이터를 반영한 SARIMAX로 전력 사용량 예측 오차(MAPE) 감소. 여름 피크 과소예측 위험까지 따져 모델 선택</p></div>
-<div><b>업무 자동화 · 대시보드</b><strong><s>6시간 →</s> 30분</strong><p>한 명 기준 하루 운영 업무 단축, 유입/전환 데이터 웹 대시보드 구축. 비개발자 동료에게 이관해 퇴사 후에도 사내 사용 중</p></div>
-<div><b>AI PoC</b><strong>5개월 4건</strong><p>고객사와 대기업의 어려움, 자사 신사업 구상을 바탕으로 서로 다른 분야의 AI PoC를 1인 기획·제안·설계·개발</p></div>
-<div><b>LLM 보안</b><strong>5곳 차단</strong><p>외부 텍스트가 프롬프트에 들어가는 5곳에 인젝션 완화 적용, 다른 사용자의 대화 목록이 보이던 API와 저장형 XSS 차단</p></div>
+<a href="#k-law11"><b>AI 서비스 개발</b><strong>1인</strong><span>Law11 기획부터 배포 테스트까지</span></a>
+<a href="#k-top3"><b>품질 검증</b><strong><s>40.9% →</s> 69.7%</strong><span>법령 검색 Top-3, 외부 평가셋 66건</span></a>
+<a href="#k-mape"><b>시계열 예측</b><strong><s>9.72% →</s> 4.83%</strong><span>전력 사용량 예측 오차(MAPE)</span></a>
+<a href="#k-auto"><b>업무 자동화 · 대시보드</b><strong><s>6시간 →</s> 30분</strong><span>하루 운영 업무, 한 명 기준</span></a>
+<a href="#k-poc"><b>AI PoC</b><strong>5개월 4건</strong><span>서로 다른 분야, 1인 기획·개발</span></a>
+<a href="#k-sec"><b>LLM 보안</b><strong>5곳</strong><span>프롬프트 인젝션 완화, XSS 차단</span></a>
 </div></section>
 
 <h2 id="work">프로젝트</h2>
 
 <article>
 <h3>Law11: 근거 조문으로 답하는 법령 챗봇</h3>
-<p class="meta">개인 프로젝트 · 2026.05 ~ 업데이트 중 · 개발 1인</p>
+<p class="meta" id="k-law11">개인 프로젝트 · 2026.05 ~ 업데이트 중 · 개발 1인</p>
 <div class="pair">
 <figure><img class="shot" src="img/law11_live.webp" alt="비계 설치 안전 기준을 묻자 Law11이 관련 조문을 찾아 답변을 작성하는 화면"><figcaption>질문하면 조문을 찾아 근거와 함께 답하는 실제 화면</figcaption></figure>
 <figure><div class="chart"><div class="bar"><p><span>개선 전</span><b>40.9%</b></p><i style="width:40.9%"></i></div><div class="bar on"><p><span>개선 후</span><b>69.7%</b></p><i style="width:69.7%"></i></div></div><figcaption>법령 검색 Top-3 정확도, 높을수록 좋음. 외부 평가셋 66건 기준</figcaption></figure>
 </div>
 <dl><dt>문제</dt><dd>안전 담당자가 법적 근거를 종이 문서와 인터넷에서 직접 찾음</dd>
 <dt>해결</dt><dd>조문 정확 매칭, 벡터 검색, 웹 검색으로 이어지는 3단계 RAG</dd>
-<dt>결과</dt><dd>외부 평가셋 Top-3 <b>40.9% → 69.7%</b>, 동시 20명 성공률 100%</dd></dl>
+<dt>결과</dt><dd id="k-top3">외부 평가셋 Top-3 <b>40.9% → 69.7%</b>, 동시 20명 성공률 100%</dd></dl>
 <p class="tech">Python · FastAPI · React · PostgreSQL · Qdrant · Docker · AWS EC2</p>
 <p class="code"><a href="https://github.com/codingiswine/law11">GitHub에서 코드 보기</a></p>
 <details><summary>자세한 내용과 구조도 보기</summary>
-<ul><li>평가 데이터 30문항에서 정답 오류 13건을 먼저 바로잡음</li><li>Top-1을 66.7%에서 13.3%로 떨어뜨리던 Reranking을 실측 후 제거</li><li>의존성 5종 장애 주입으로 결함 4건을 찾아 수정, 자동 테스트 286개로 회귀 방지</li><li>프롬프트 인젝션 완화, 대화 목록 유출과 저장형 XSS 차단</li><li>한계: 실제 사용자 질문이 쌓이는 환경에서의 검증이 다음 단계</li></ul>
+<ul><li>평가 데이터 30문항에서 정답 오류 13건을 먼저 바로잡음</li><li>Top-1을 66.7%에서 13.3%로 떨어뜨리던 Reranking을 실측 후 제거</li><li>의존성 5종 장애 주입으로 결함 4건을 찾아 수정, 자동 테스트 286개로 회귀 방지</li><li id="k-sec">외부 텍스트가 프롬프트에 들어가는 5곳에 인젝션 완화 적용, 다른 사용자의 대화 목록이 보이던 API와 저장형 XSS 차단</li><li>한계: 실제 사용자 질문이 쌓이는 환경에서의 검증이 다음 단계</li></ul>
 <img class="shot" loading="lazy" src="img/law11_demo.webp" alt="Law11 시연 영상">
 <img class="shot" loading="lazy" src="img/1123law11_architecture.svg" alt="Law11 구조도">
 </details>
@@ -119,7 +121,7 @@ article{padding:24px 20px;margin-bottom:64px}article h3{font-size:25px}h2{margin
 </div>
 <dl><dt>문제</dt><dd>강의 개설, 과제 등록, 유입 집계를 매일 손으로 반복</dd>
 <dt>해결</dt><dd>11개 실행 모드의 자동화 도구와 웹 대시보드 개발</dd>
-<dt>결과</dt><dd>한 명 기준 하루 <b>약 6시간 → 30분</b>, 퇴사 후에도 사내에서 사용 중</dd></dl>
+<dt>결과</dt><dd id="k-auto">한 명 기준 하루 <b>약 6시간 → 30분</b>, 퇴사 후에도 사내에서 사용 중</dd></dl>
 <p class="tech">Python · Selenium · gspread · Google Apps Script · Chart.js</p>
 <p class="code">GitHub 비공개 (사내에서 사용 중)</p>
 <details><summary>자세한 내용과 구조도 보기</summary>
@@ -137,7 +139,7 @@ article{padding:24px 20px;margin-bottom:64px}article h3{font-size:25px}h2{margin
 </div>
 <dl><dt>문제</dt><dd>전력 선구매가 더 싸지만 사용량을 예측하지 못해 망설임</dd>
 <dt>해결</dt><dd>기상 데이터를 반영한 SARIMAX 시계열 모델</dd>
-<dt>결과</dt><dd>예측 오차(MAPE) <b>9.72% → 4.83%</b>, 약 50% 감소</dd></dl>
+<dt>결과</dt><dd id="k-mape">예측 오차(MAPE) <b>9.72% → 4.83%</b>, 약 50% 감소</dd></dl>
 <p class="tech">Python · Pandas · statsmodels · Prophet · XGBoost · TensorFlow</p>
 <p class="code"><a href="https://github.com/codingiswine/electricity_prediction_poc">GitHub에서 코드 보기</a></p>
 <details><summary>자세한 내용과 구조도 보기</summary>
@@ -204,7 +206,7 @@ article{padding:24px 20px;margin-bottom:64px}article h3{font-size:25px}h2{margin
 <div class="cols">
 <div><h3>경력</h3>
 <div class="row"><b>스마트인재개발원</b> · AI Engineer 인턴<small>2026.03 ~ 2026.07 · 전략사업본부</small></div>
-<div class="row"><b>링크캠퍼스</b> · AI Engineer 인턴<small>2025.06 ~ 2025.10 · 인공지능개발팀</small></div>
+<div class="row" id="k-poc"><b>링크캠퍼스</b> · AI Engineer 인턴<small>2025.06 ~ 2025.10 · 인공지능개발팀</small><small>서로 다른 분야의 AI PoC 4건(법령 챗봇, 전력 예측, 농담, FMS)을 5개월간 1인 기획·제안·설계·개발</small></div>
 <h3 style="margin-top:40px">자격증</h3>
 <div class="row"><b>Microsoft Azure AI Fundamentals (AI-900)</b><small>2023</small></div>
 <div class="row"><b>사무자동화산업기사</b><small>2013</small></div></div>
@@ -217,5 +219,8 @@ article{padding:24px 20px;margin-bottom:64px}article h3{font-size:25px}h2{margin
 </main>
 <footer id="contact"><div class="w"><h2>함께 이야기하고 싶습니다</h2>
 <a href="mailto:codingiswine@gmail.com">codingiswine@gmail.com</a><a href="https://github.com/codingiswine">GitHub</a><a href="https://www.linkedin.com/in/darknight">LinkedIn</a><a href="https://bit.ly/portfolio_KIHOON-SHIN">상세 포트폴리오</a></div></footer>
+<script>/* 요약 카드를 누르면 닫힌 상세 내용도 펼침 */
+function openT(){var t=location.hash&&document.getElementById(location.hash.slice(1));var d=t&&t.closest("details");if(d){d.open=true;t.scrollIntoView({block:"center"})}}
+addEventListener("hashchange",openT);openT();</script>
 </body>
 </html>
