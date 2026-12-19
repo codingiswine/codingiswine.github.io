@@ -7,24 +7,21 @@
 <meta name="description" content="현업의 문제를 듣고, 검증하고, 끝까지 쓰이게 만드는 AI Engineer 신기훈의 포트폴리오">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--bg:#f5f7f6;--card:#fff;--ink:#14201b;--sub:#56635d;--line:#d9e0dc;--on:#0a6b4e;--off:#b9c4be}
+:root{--bg:#070b10;--card:#121820;--ink:#eef3f1;--sub:#9aa8a2;--line:#25303a;--on:#3ee0a0;--off:#3a4650;--dark:#04130c;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(1px 1px at 23px 41px,#ffffff55 50%,transparent 51%),radial-gradient(1px 1px at 137px 89px,#ffffff40 50%,transparent 51%),radial-gradient(1.5px 1.5px at 71px 163px,#ffffff35 50%,transparent 51%),radial-gradient(1px 1px at 191px 17px,#ffffff30 50%,transparent 51%);background-size:211px 197px;color:var(--ink);font:17px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
 a{color:inherit;text-underline-offset:4px}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--on);outline-offset:3px}
 .w{max-width:1120px;margin:auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:2;background:rgba(7,11,16,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .w{display:flex;align-items:center;gap:24px;height:56px}
 nav b{margin-right:auto}
 .me{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:.02em}.me img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--on)}
 nav a{text-decoration:none;color:var(--sub);font-size:15px}
 nav a:hover{color:var(--on)}
-header{padding:72px 0 56px}
-h1{font-size:clamp(34px,5.6vw,64px);line-height:1.18;letter-spacing:-.03em;margin:0 0 24px;text-wrap:balance}
-header p{font-size:19px;color:var(--sub);max-width:36em;margin:0 0 32px}
-.btn{display:inline-block;padding:11px 20px;border:1px solid var(--ink);border-radius:6px;text-decoration:none;font-weight:600;font-size:15px;margin:0 8px 8px 0}
-.btn.p{background:var(--ink);color:#fff}
+.btn{display:inline-block;padding:11px 20px;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-weight:600;font-size:15px;margin:0 8px 8px 0}
+.btn.p{background:var(--on);border-color:var(--on);color:var(--dark)}
 h2{font-size:32px;letter-spacing:-.02em;margin:96px 0 28px}
 article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:36px;margin-bottom:88px;border-top:4px solid var(--on)}
 article:last-of-type{margin-bottom:0}
@@ -45,7 +42,7 @@ details ul{padding-left:20px;margin:14px 0 22px}details li{margin-bottom:6px}
 .cols h3{font-size:18px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin:0 0 4px}
 .row{padding:14px 0;border-bottom:1px solid var(--line)}
 .row small{display:block;color:var(--sub);font-size:15px}
-footer{margin-top:96px;background:var(--ink);color:#fff;padding:64px 0}
+footer{margin-top:96px;background:var(--card);border-top:1px solid var(--line);padding:64px 0}
 footer h2{margin:0 0 16px}footer a{margin-right:24px;display:inline-block}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px}
 .pair .shot,.chart{aspect-ratio:16/10;object-fit:contain}
@@ -53,36 +50,61 @@ footer h2{margin:0 0 16px}footer a{margin-right:24px;display:inline-block}
 .code{margin:0;font-size:16px}details .shot+.shot{margin-top:20px}
 @media(max-width:820px){
  .pair{grid-template-columns:1fr}
- body{font-size:16px}header{padding:56px 0 48px}.cols{grid-template-columns:1fr;gap:28px}
+ body{font-size:16px}.about{padding-top:48px}.lead{font-size:17px}.lead br{display:none}.cards{grid-template-columns:1fr}.cols{grid-template-columns:1fr;gap:28px}
 article{padding:24px 20px;margin-bottom:64px}article h3{font-size:25px}h2{margin-top:72px}nav .w{gap:16px}
 }
 @media print{nav{position:static}article{break-inside:avoid}}
 @media(max-width:480px){nav .w{gap:12px}.me{font-size:15px;gap:8px}.me img{width:30px;height:30px}nav a{font-size:14px}}
-.notice{background:var(--on);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:7px 16px}
+.notice{background:var(--on);color:var(--dark);text-align:center;font-size:14px;font-weight:600;padding:7px 16px}
 @media print{.notice{display:none}}
-.kah{margin:0 0 20px}
+.about{padding:72px 0 8px;text-align:center}
+.about h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.02em;margin:0 0 20px}
+.lead{font-size:20px;line-height:1.8;margin:0 auto 28px;max-width:46em}
+.btns{margin-bottom:56px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:56px}
+.cards div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px 24px;color:var(--on)}
+.cards h3{color:var(--ink);font-size:26px;margin:12px 0 8px}.cards p{color:var(--sub);margin:0}
+.edu{text-align:left;max-width:640px;margin:0 auto}
+.er{display:flex;align-items:center;gap:16px;margin-bottom:16px}.er.gap{margin-top:40px}
+.er p{margin:0}.er b{display:block;font-size:18px}.er span{color:var(--sub);font-size:15px}
+.logo{width:56px;height:56px;flex:none;object-fit:contain;background:#fff;border-radius:8px;padding:5px}
+.kah{margin:96px 0 20px}
 .ka{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .ka a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--on);border-radius:10px;padding:20px 22px 18px;transition:transform .15s,box-shadow .15s}
-.ka a:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(10,107,78,.12)}
+.ka a:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(62,224,160,.15)}
 .ka b{font-size:14px;color:var(--on);letter-spacing:.02em}
 .ka strong{display:block;font-size:34px;line-height:1.2;letter-spacing:-.03em;margin:6px 0 6px;color:var(--on)}
 .ka s{text-decoration:none;color:var(--sub);font-size:20px;font-weight:600}
 .ka span{font-size:15px;color:var(--sub)}.ka span::after{content:" →";color:var(--on);font-weight:700}
-[id^="k-"]:target{background:#dff1e8;box-shadow:0 0 0 6px #dff1e8;border-radius:4px;transition:background 1s}
+[id^="k-"]:target{background:rgba(62,224,160,.18);box-shadow:0 0 0 6px rgba(62,224,160,.18);border-radius:4px;transition:background 1s}
 @media(max-width:980px){.ka{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.ka{grid-template-columns:1fr}.ka strong{font-size:30px}}
-.more{display:inline-block;margin-top:20px;padding:11px 18px;border:1px solid var(--on);border-radius:6px;color:var(--on);font-weight:700;text-decoration:none}.more:hover{background:var(--on);color:#fff}
+.more{display:inline-block;margin-top:20px;padding:11px 18px;border:1px solid var(--on);border-radius:6px;color:var(--on);font-weight:700;text-decoration:none}.more:hover{background:var(--on);color:var(--dark)}
+@media(max-width:820px){.cards{grid-template-columns:1fr}.cards div{padding:28px 20px}}
+.me{white-space:nowrap}@media(max-width:480px){nav a[href="#about"]{display:none}}
 </style>
 </head>
 <body>
 <div class="notice">포트폴리오 최신화 진행 중입니다</div>
-<nav><div class="w"><b class="me"><img src="img/profile.jpg" alt="신기훈 사진" width="36" height="36">KIHOON SHIN</b><a href="#work">프로젝트</a><a href="#career">경력</a><a href="#contact">연락처</a></div></nav>
+<nav><div class="w"><b class="me"><img src="img/profile.jpg" alt="신기훈 사진" width="36" height="36">KIHOON SHIN</b><a href="#about">About</a><a href="#work">프로젝트</a><a href="#career">경력</a><a href="#contact">연락처</a></div></nav>
 <main class="w">
-<header>
-<h1>현업의 문제를 듣고, 검증하고, 끝까지 쓰이게 만드는 AI Engineer</h1>
-<p>두 번의 인턴십에서 AI PoC 4건과 사내 자동화 도구를 만들었고, 두 곳 모두에서 정규직 제안을 받았습니다.</p>
-<a class="btn p" href="#work">프로젝트 보기</a><a class="btn" href="resume.html">이력서</a><a class="btn" href="https://github.com/codingiswine">GitHub</a>
-</header>
+<section class="about" id="about" aria-labelledby="ab">
+<h1 id="ab">About me</h1>
+<p class="lead">현업의 문제를 듣고, 검증하고, 끝까지 쓰이게 만드는 AI Engineer입니다.<br>
+두 번의 인턴십에서 AI PoC 4건과 사내 자동화 도구를 만들었고, 두 곳 모두에서 정규직 제안을 받았습니다.</p>
+<div class="btns"><a class="btn p" href="#work">프로젝트 보기</a><a class="btn" href="resume.html">이력서</a><a class="btn" href="https://github.com/codingiswine">GitHub</a></div>
+<div class="cards">
+<div><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><h3>AI Engineering</h3><p>LLM · RAG · LangGraph · FastAPI · Docker</p></div>
+<div><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Data &amp; Automation</h3><p>SARIMAX · Pandas · Selenium · 대시보드</p></div>
+</div>
+<div class="edu">
+<div class="er"><img class="logo" src="img/logo_yonsei.svg" alt=""><p><b>Yonsei University - Physical Therapy</b><span>2012.03 ~ 2014.02</span></p></div>
+<div class="er"><img class="logo" src="img/logo_shingu.svg" alt=""><p><b>Shingu University - Physical Therapy</b><span>2007.03 ~ 2012.02</span></p></div>
+<div class="er gap"><img class="logo" src="img/logo_ictis.png" alt=""><p><b>ICT Innovation Square - Online Coding Study</b><span>2024.04 ~ 2024.10</span></p></div>
+<div class="er"><img class="logo" src="img/logo_aischool.png" alt=""><p><b>AI School - AI Modeling</b><span>2023.06 ~ 2023.12</span></p></div>
+<div class="er"><img class="logo" src="img/logo_yeardream.png" alt=""><p><b>YearDreamSchool - Data Science</b><span>2022.03 ~ 2022.12</span></p></div>
+</div>
+</section>
 <section aria-labelledby="ka"><h2 id="ka" class="kah">Key Achievements</h2><div class="ka">
 <a href="#k-law11"><b>AI 서비스 개발</b><strong>1인</strong><span>Law11 기획부터 배포 테스트까지</span></a>
 <a href="#k-top3"><b>품질 검증</b><strong><s>40.9% →</s> 69.7%</strong><span>법령 검색 Top-3, 외부 평가셋 66건</span></a>
@@ -209,7 +231,7 @@ article{padding:24px 20px;margin-bottom:64px}article h3{font-size:25px}h2{margin
 </details>
 </article>
 
-<h2 id="career">경력, 교육, 수상, 자격증</h2>
+<h2 id="career">경력, 수상, 자격증</h2>
 <div class="cols">
 <div><h3>경력</h3>
 <div class="row"><b>스마트인재개발원</b> · AI Engineer 인턴<small>2026.03 ~ 2026.07 · 전략사업본부</small></div>
@@ -217,11 +239,7 @@ article{padding:24px 20px;margin-bottom:64px}article h3{font-size:25px}h2{margin
 <h3 style="margin-top:40px">자격증</h3>
 <div class="row"><b>Microsoft Azure AI Fundamentals (AI-900)</b><small>2023</small></div>
 <div class="row"><b>사무자동화산업기사</b><small>2013</small></div></div>
-<div><h3>교육</h3>
-<div class="row"><b>ICT 이노베이션스퀘어</b> · 온라인 코딩 스터디<small>2024.04 ~ 2024.10 · 전남정보문화산업진흥원</small></div>
-<div class="row"><b>인공지능사관학교</b> · AI 모델링<small>2023.06 ~ 2023.12 · 과학기술정보통신부</small></div>
-<div class="row"><b>이어드림스쿨</b> · 데이터사이언스<small>2022.03 ~ 2022.12 · 중소벤처기업부</small></div>
-<h3 style="margin-top:40px">수상</h3>
+<div><h3>수상</h3>
 <div class="row"><b>실전 프로젝트 우수상</b> · 인공지능사관학교<small>2023.12 · 딥페이크 탐지 (7인)</small></div>
 <div class="row"><b>코딩페스티벌 최우수상</b> · 인공지능사관학교<small>2023.11 · 팀코딩 대회 (7인)</small></div>
 <div class="row"><b>핵심 프로젝트 우수상</b> · 인공지능사관학교<small>2023.08 · 세계 행복지수 데이터 분석 (6인)</small></div></div>

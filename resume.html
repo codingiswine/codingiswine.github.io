@@ -7,16 +7,16 @@
 <meta name="description" content="AI Engineer 신기훈의 이력서">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--bg:#f5f7f6;--ink:#14201b;--sub:#56635d;--line:#d9e0dc;--on:#0a6b4e}
+:root{--bg:#070b10;--ink:#eef3f1;--sub:#9aa8a2;--line:#25303a;--on:#3ee0a0;--dark:#04130c;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
 a{color:inherit;text-underline-offset:4px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--on);outline-offset:3px}
 .w{max-width:960px;margin:auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:2;background:rgba(7,11,16,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .w{display:flex;align-items:center;gap:20px;height:56px}
 nav b{margin-right:auto}nav a{text-decoration:none;color:var(--sub);font-size:15px}nav a:hover{color:var(--on)}
-button{font:600 15px/1 inherit;font-family:inherit;padding:10px 16px;border:0;border-radius:6px;background:var(--ink);color:#fff;cursor:pointer}
+button{font:600 15px/1 inherit;font-family:inherit;padding:10px 16px;border:0;border-radius:6px;background:var(--on);color:var(--dark);cursor:pointer}
 header{padding:56px 0 8px}
 h1{font-size:44px;line-height:1.2;letter-spacing:-.03em;margin:0 0 6px}
 .lead{font-size:20px;font-weight:600;margin:0 0 16px}
@@ -34,6 +34,7 @@ footer{padding:32px 0 64px}
 @media(max-width:700px){section{grid-template-columns:1fr;gap:12px}h1{font-size:36px}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:10px}.line{flex-wrap:wrap;gap:0 16px}}
 @page{size:A4;margin:14mm}
 @media print{
+ :root{--bg:#fff;--ink:#14201b;--sub:#56635d;--line:#d9e0dc;--on:#0a6b4e;color-scheme:light}
  body{background:#fff;font-size:9.6pt;line-height:1.45}nav,footer{display:none}.w{max-width:none;padding:0}header{padding:0}
  h1{font-size:22pt}.lead{font-size:12pt}h2{font-size:11.5pt}h3{font-size:11pt}small{font-size:9.5pt}
  section{grid-template-columns:30mm 1fr;gap:5mm;padding:4mm 0 0;margin-top:4mm;border-top-width:1px}
@@ -41,7 +42,7 @@ footer{padding:32px 0 64px}
 }
 .me{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:.02em;margin-right:auto}.me img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--on)}
 @media(max-width:480px){nav .w{gap:12px}.me{font-size:15px;gap:8px}.me img{width:30px;height:30px}nav a{font-size:14px}}
-.notice{background:var(--on);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:7px 16px}
+.notice{background:var(--on);color:var(--dark);text-align:center;font-size:14px;font-weight:600;padding:7px 16px}
 @media print{.notice{display:none}}
 </style>
 </head>
