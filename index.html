@@ -43,6 +43,14 @@ footer h2{margin:0 0 16px}footer a{display:inline-block}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px}
 .pair .shot,.chart{aspect-ratio:16/10;object-fit:contain}
 .chart{border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;justify-content:center}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin:-8px 0 32px}
+.ba>div:not(.arr){border-radius:10px;padding:18px 20px}
+.bf{background:#0d141b;border:1px solid var(--line)}.af{background:rgba(62,224,160,.08);border:1px solid var(--on)}
+.ba small{font-size:13px;font-weight:700;color:var(--sub)}.af small{color:var(--on)}
+.ba strong{display:block;font-size:28px;letter-spacing:-.02em;line-height:1.25;margin:4px 0 6px}.bf strong{color:var(--sub)}.af strong{color:var(--on)}
+.ba p{margin:0;font-size:15px;color:var(--sub)}
+.arr{align-self:center;font-size:28px;color:var(--on);font-weight:700}
+@media(max-width:820px){.ba{grid-template-columns:1fr}.arr{transform:rotate(90deg);justify-self:center;line-height:1}}
 .code{margin:0;font-size:16px}details .shot+.shot{margin-top:20px}
 @media(max-width:820px){
  .pair{grid-template-columns:1fr}
@@ -188,6 +196,7 @@ body{overflow-x:hidden}
 <figure><img class="shot" loading="lazy" src="img/lms_tool.png" alt="강의 개설, 강좌 등록, 쪽지 보내기, 진도율 체크 버튼이 있는 LMS 자동화 프로그램"><figcaption>LMS 자동화 프로그램. 테스트 버전 화면이며, 정식 버전은 사내에서 사용 중</figcaption></figure>
 <figure><img class="shot" loading="lazy" src="img/smhrd_dashboard.png" alt="총 유입, 전환율, 월별 추이를 보여주는 유입/전환 대시보드"><figcaption>유입/전환 대시보드. 화면의 숫자는 모두 예시 데이터</figcaption></figure>
 </div>
+<div class="ba"><div class="bf"><small>개선 전</small><strong>하루 약 6시간</strong><p>강의 개설, 과제·공지 등록, 유입 집계를 한 명이 손으로 반복</p></div><div class="arr" aria-hidden="true">→</div><div class="af"><small>개선 후</small><strong>30분</strong><p>11개 실행 모드 자동화와 웹 대시보드로 처리, 퇴사 후에도 사내 사용 중</p></div></div>
 <dl><dt>문제</dt><dd>강의 개설, 과제 등록, 유입 집계를 매일 손으로 반복</dd>
 <dt>해결</dt><dd>11개 실행 모드의 자동화 도구와 웹 대시보드 개발</dd>
 <dt>결과</dt><dd id="k-auto">한 명 기준 하루 <b>약 6시간 → 30분</b>, 퇴사 후에도 사내에서 사용 중</dd></dl>
@@ -245,9 +254,10 @@ body{overflow-x:hidden}
 <figure><img class="shot" loading="lazy" src="img/fms_graph.png" alt="시설물 업무일지를 연결한 지식그래프"><figcaption>업무일지 한 달치로 만든 지식그래프</figcaption></figure>
 <figure><img class="shot" loading="lazy" src="img/fms_chatbot.png" alt="화장실 작업 내역을 묻자 작업 일시와 내용을 문장으로 답하는 화면"><figcaption>질문하면 작업 기록을 문장으로 답하는 데모. 이름은 가림</figcaption></figure>
 </div>
-<dl><dt>문제</dt><dd>업무일지가 PDF로 쌓이기만 해 필요한 기록을 찾기 어려움</dd>
-<dt>해결</dt><dd>장소, 작업자, 자재를 추출해 지식그래프로 연결</dd>
-<dt>결과</dt><dd><b>자연어 질문</b>을 SPARQL로 바꿔 기록을 조회</dd></dl>
+<div class="ba"><div class="bf"><small>개선 전</small><strong>저장만 되는 일지</strong><p>한글, Excel, PDF 업무일지가 일기처럼 쌓이기만 해 기록을 찾으려면 파일을 하나씩 열어야 함</p></div><div class="arr" aria-hidden="true">→</div><div class="af"><small>개선 후</small><strong>묻고 답하는 챗봇</strong><p>온톨로지로 장소, 작업자, 자재를 연결해 자연어로 물으면 기록을 찾아 답변</p></div></div>
+<dl><dt>문제</dt><dd>한글, Excel, PDF 업무일지가 일기처럼 저장만 돼 필요한 기록을 찾기 어려움</dd>
+<dt>해결</dt><dd>장소, 작업자, 자재를 추출해 온톨로지 기반 지식그래프로 연결</dd>
+<dt>결과</dt><dd>챗봇처럼 <b>자연어로 물으면</b> SPARQL로 바꿔 기록을 찾아 답변</dd></dl>
 <p class="tech">Python · GPT-4o · rdflib · Protégé · pyvis · Chroma</p>
 <p class="code"><a href="https://github.com/codingiswine/fms_ontology_poc">GitHub에서 코드 보기</a></p>
 <details><summary>자세한 내용과 구조도 보기</summary>
