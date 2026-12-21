@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIHOON SHIN · Resume</title>
+<meta name="description" content="Resume of AI Engineer Kihoon Shin">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#070b10;--ink:#eef3f1;--sub:#9aa8a2;--line:#25303a;--on:#3ee0a0;--dark:#04130c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--on);outline-offset:3px}
+.w{max-width:960px;margin:auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:2;background:rgba(7,11,16,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:20px;height:56px}
+nav b{margin-right:auto}nav a{text-decoration:none;color:var(--sub);font-size:15px}nav a:hover{color:var(--on)}
+button{font:600 15px/1 inherit;font-family:inherit;padding:10px 16px;border:0;border-radius:6px;background:var(--on);color:var(--dark);cursor:pointer}
+header{padding:56px 0 8px}
+h1{font-size:44px;line-height:1.2;letter-spacing:-.03em;margin:0 0 6px}
+.lead{font-size:20px;font-weight:600;margin:0 0 16px}
+.contact a{margin-right:20px;display:inline-block}
+section{display:grid;grid-template-columns:150px 1fr;gap:28px;border-top:2px solid var(--ink);padding:24px 0;margin-top:28px}
+h2{font-size:19px;margin:0}h3{font-size:18px;margin:0}
+p{margin:0 0 10px}small{color:var(--sub);font-size:15px;display:block}
+ul{margin:8px 0 0;padding-left:18px}li{margin-bottom:5px}
+.item+.item{margin-top:24px}
+.line{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}
+.line:first-child{padding-top:0}.line span:last-child{color:var(--sub);white-space:nowrap}
+.num b{color:var(--on)}
+dl{display:grid;grid-template-columns:120px 1fr;gap:7px 12px;margin:0}dt{font-weight:600}dd{margin:0}
+footer{padding:32px 0 64px}
+@media(max-width:700px){section{grid-template-columns:1fr;gap:12px}h1{font-size:36px}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:10px}.line{flex-wrap:wrap;gap:0 16px}}
+@page{size:A4;margin:14mm}
+@media print{
+ :root{--bg:#fff;--ink:#14201b;--sub:#56635d;--line:#d9e0dc;--on:#0a6b4e;color-scheme:light}
+ body{background:#fff;font-size:9pt;line-height:1.4}nav,footer{display:none}.w{max-width:none;padding:0}header{padding:0}
+ h1{font-size:22pt}.lead{font-size:12pt}h2{font-size:11.5pt}h3{font-size:11pt}small{font-size:9.5pt}
+ section{grid-template-columns:30mm 1fr;gap:5mm;padding:4mm 0 0;margin-top:4mm;border-top-width:1px}
+ .item,.line,li{break-inside:avoid}h3{break-after:avoid}dl{gap:3px 12px;break-inside:avoid}.item+.item{margin-top:4mm}li{margin-bottom:2px}.line{padding:3px 0}
+}
+.me{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:.02em;margin-right:auto}.me img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--on)}
+@media(max-width:480px){nav .w{gap:12px}.me{font-size:15px;gap:8px}.me img{width:30px;height:30px}nav a{font-size:14px}}
+.notice{background:var(--on);color:var(--dark);text-align:center;font-size:14px;font-weight:600;padding:7px 16px}
+@media print{.notice{display:none}}
+.lang{border:1px solid var(--line);border-radius:4px;padding:3px 8px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="notice">Portfolio update in progress</div>
+<nav><div class="w"><b class="me"><img src="img/profile.jpg" alt="Kihoon Shin" width="36" height="36">KIHOON SHIN</b><a href="en.html">Portfolio</a><a class="lang" href="resume.html" lang="ko">KO</a><button onclick="print()">Save as PDF</button></div></nav>
+<main class="w">
+<header>
+<h1>KIHOON SHIN</h1>
+<p class="lead">AI Engineer · Listen to the field, verify with data, ship what gets used</p>
+<p class="contact"><a href="mailto:codingiswine@gmail.com">codingiswine@gmail.com</a><a href="https://github.com/codingiswine">github.com/codingiswine</a><a href="https://www.linkedin.com/in/darknight">linkedin.com/in/darknight</a></p>
+</header>
+
+<section><h2>Key<br>Achievements</h2><ul class="num" style="margin-top:0">
+<li><b>AI Service Development</b> Built Law11, an LLM/RAG legal Q&amp;A service, solo from planning through development to AWS EC2 deployment testing</li>
+<li><b>Quality Evaluation</b> Fixed 13 wrong answers in the golden set, then Top-3 rose 40.0% → 96.7% (vector search alone); built a 95-question external set, Top-3 on its 66-question test split <b>40.9% → 69.7%</b></li>
+<li><b>Time-Series Forecasting</b> Cut electricity demand forecast error (MAPE) <b>9.72% → 4.83%</b> with weather-aware SARIMAX (revised after leaving), choosing the model with summer-peak underprediction risk in mind</li>
+<li><b>Automation · Dashboards</b> Cut daily operations work from about 6 hours to <b>30 minutes</b> per person, built a web dashboard for inflow/conversion data, and handed both off to non-developer colleagues; still in use after I left</li>
+<li><b>AI PoC</b> Planned, proposed, designed and built <b>4</b> AI PoCs in different domains solo over 5 months, drawn from client and enterprise pain points and the company's new business ideas</li>
+<li><b>LLM Security</b> Mitigated prompt injection at the <b>5</b> places where external text enters prompts; closed an API that exposed other users' chat lists and a stored XSS</li>
+</ul></section>
+
+<section><h2>Experience</h2><div>
+<div class="item"><h3>SMHRD (Smart Human Resources Development Institute)</h3><small>2026.03 ~ 2026.07 · Strategic Business Division · AI Engineer Intern</small><ul>
+<li>Automated course setup, course registration and exam/assignment/notice posting with 11 run modes</li>
+<li>No operational delays even after the team shrank from 3 people to 2</li>
+<li>Normalized inflow/conversion data and built a web dashboard, eliminating manual tallying</li>
+<li>Saved screenshots automatically at failure points and logged sent messages to prevent duplicates</li>
+<li>Handed operations over to non-developer colleagues with a 10-step guide and training</li>
+<li>Also handled operations such as course enrollment and online lecture data management</li></ul></div>
+<div class="item"><h3>Link Campus</h3><small>2025.06 ~ 2025.10 · AI Development Team · AI Engineer Intern</small><ul>
+<li>Proposed the approach for all 4 AI PoCs myself; found 3 of them without a client request</li>
+<li>Legal Q&amp;A chatbot (LLeX.Ai): RAG chatbot for a Seoul district disaster safety team, advanced into Law11 after I left</li>
+<li>FMS ontology: structured a large enterprise's facility work logs into a knowledge graph with natural-language queries</li>
+<li>Nongdam: product descriptions and images with GPT-4o and DALL-E 3; fine-tuned KR-ELECTRA to classify 44 emotions</li>
+<li>Electricity demand forecasting: built a SARIMAX model using weather data</li>
+<li>Joined meetings on the company's facility management system, built a test mobile web app for field input, and found and reported a data integration issue</li></ul></div>
+</div></section>
+
+<section><h2>Projects</h2><div>
+<div class="item"><h3><a href="https://github.com/codingiswine/law11">Law11</a></h3><small>2026.05 ~ ongoing · Occupational safety and health law chatbot · Personal project</small><ul>
+<li>Designed and built a 3-stage RAG: exact article matching, then vector search, then web search</li>
+<li>Fixed 13 wrong answers in the evaluation data and removed a reranking step after measuring that it hurt accuracy</li>
+<li>100% success in a 20-concurrent-user load test, 286 automated tests, AWS EC2 deployment testing</li></ul></div>
+<div class="item"><h3><a href="https://github.com/codingiswine/electricity_prediction_poc">Electricity Demand Forecasting for Seoul Districts</a></h3><small>2025.07 ~ 2025.08, revised after leaving · Link Campus</small><ul>
+<li>Chose the model by weighing not just average error but the risk of underpredicting the summer peak</li></ul></div>
+<div class="item"><h3><a href="https://github.com/codingiswine/fly-theater">Fly Theater</a></h3><small>2026.12 ~ in progress · AI agent for movie booking · Personal project</small><ul>
+<li>The AI reads the screen and suggests showtimes and seats; once the user approves, it books up to the payment page</li></ul></div>
+<p style="margin-top:16px">Other projects are described in the <a href="en.html#work">portfolio</a>.</p>
+</div></section>
+
+<section><h2>Skills</h2><dl>
+<dt>Languages</dt><dd>Python, TypeScript</dd>
+<dt>AI / LLM</dt><dd>RAG, LangGraph, LangChain, Qdrant, OpenAI API</dd>
+<dt>Backend</dt><dd>FastAPI, SQLAlchemy, Pydantic, PostgreSQL</dd>
+<dt>Frontend</dt><dd>React, Vite, Tailwind CSS</dd>
+<dt>Infrastructure</dt><dd>Docker, Nginx, AWS EC2, GitHub Actions, Linux, Git</dd>
+<dt>Testing</dt><dd>pytest, RAGAS, LLM-judge, load testing, fault injection testing</dd>
+<dt>Security</dt><dd>Prompt injection mitigation, session isolation, XSS removal, rate limiting</dd>
+<dt>Data / ML</dt><dd>Pandas, statsmodels, Prophet, scikit-learn, PyTorch, HuggingFace</dd>
+<dt>Automation</dt><dd>Selenium, gspread, Google Apps Script, Gradio</dd>
+<dt>Knowledge Graphs</dt><dd>rdflib, Protégé, pyvis, SPARQL</dd></dl></section>
+
+<section><h2>Education</h2><div>
+<div class="line"><span>Yonsei University · Physical Therapy</span><span>2014</span></div>
+<div class="line"><span>Shingu University · Physical Therapy</span><span>2012</span></div></div></section>
+
+<section><h2>Training</h2><div>
+<div class="line"><span>ICT Innovation Square · Online Coding Study</span><span>2024.04 ~ 2024.10</span></div>
+<div class="line"><span>AI School · AI Modeling</span><span>2023.06 ~ 2023.12</span></div>
+<div class="line"><span>YearDreamSchool · Data Science</span><span>2022.03 ~ 2022.12</span></div></div></section>
+
+<section><h2>Awards</h2><div>
+<div class="line"><span>AI School Capstone Project, Excellence Award · Deepfake Detection (team of 7)</span><span>2023.12.05</span></div>
+<div class="line"><span>AI School Coding Festival, Top Excellence Award · Team Coding Contest (team of 7)</span><span>2023.11.07</span></div>
+<div class="line"><span>AI School Core Project, Excellence Award · World Happiness Index Analysis (team of 6)</span><span>2023.08.17</span></div></div></section>
+
+<section><h2>Certifications</h2><div>
+<div class="line"><span>Microsoft Azure AI Fundamentals (AI-900)</span><span>2023</span></div>
+<div class="line"><span>Industrial Engineer Office Automation</span><span>2013</span></div>
+<div class="line"><span>Licensed Physical Therapist</span><span>2012</span></div>
+<div class="line"><span>Teacher Certificate, Practical Skills (Rehabilitation Welfare)</span><span>2012</span></div></div></section>
+
+<section><h2>Activities</h2><div>
+<div class="line"><span>BBB KOREA phone interpretation volunteer</span><span>2012 ~ Present</span></div>
+<div class="line"><span>Wonju home-visit physical therapy volunteer</span><span>2012 ~ 2013</span></div>
+<div class="line"><span>Lived in Ghana</span><span>2004 ~ 2005</span></div></div></section>
+</main>
+<footer><div class="w"><a href="en.html">Back to portfolio</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIHOON SHIN · AI Engineer Portfolio</title>
+<meta name="description" content="Portfolio of Kihoon Shin, an AI Engineer who listens to real problems, verifies with data, and ships what gets used">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#070b10;--card:#121820;--ink:#eef3f1;--sub:#9aa8a2;--line:#25303a;--on:#3ee0a0;--off:#3a4650;--dark:#04130c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(1px 1px at 23px 41px,#ffffff55 50%,transparent 51%),radial-gradient(1px 1px at 137px 89px,#ffffff40 50%,transparent 51%),radial-gradient(1.5px 1.5px at 71px 163px,#ffffff35 50%,transparent 51%),radial-gradient(1px 1px at 191px 17px,#ffffff30 50%,transparent 51%);background-size:211px 197px;color:var(--ink);font:17px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--on);outline-offset:3px}
+.w{max-width:1120px;margin:auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:2;background:rgba(7,11,16,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:24px;height:56px}
+nav b{margin-right:auto}
+.me{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:.02em}.me img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--on)}
+nav a{text-decoration:none;color:var(--sub);font-size:15px}
+nav a:hover{color:var(--on)}
+.btn{display:inline-block;padding:11px 20px;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-weight:600;font-size:15px;margin:0 8px 8px 0}
+.btn.p{background:var(--on);border-color:var(--on);color:var(--dark)}
+h2{font-size:32px;letter-spacing:-.02em;margin:96px 0 28px}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:36px;margin-bottom:88px;border-top:4px solid var(--on)}
+article:last-of-type{margin-bottom:0}
+article h3{font-size:32px;line-height:1.3;letter-spacing:-.02em;margin:0 0 4px}
+.meta{color:var(--sub);font-size:16px;margin:0 0 24px}
+dl{margin:0 0 20px;display:grid;grid-template-columns:52px 1fr;gap:8px 12px}
+dt{font-weight:700;color:var(--on)}dd{margin:0}
+.tech{font-size:14px;color:var(--sub);margin:0 0 14px}
+.shot{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:#fff}
+figure{margin:0}figcaption{font-size:14px;color:var(--sub);margin-top:8px}
+.bar{margin-bottom:16px}.bar p{display:flex;justify-content:space-between;margin:0 0 5px;font-size:15px}
+.bar i{display:block;height:26px;background:var(--off);border-radius:3px}
+.bar.on i{background:var(--on)}.bar.on b{color:var(--on)}
+details{border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
+summary{cursor:pointer;font-weight:600;width:max-content}
+details ul{padding-left:20px;margin:14px 0 22px}details li{margin-bottom:6px}
+footer{margin-top:96px;background:var(--card);border-top:1px solid var(--line);padding:64px 0}
+footer h2{margin:0 0 16px}footer a{display:inline-block}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px}
+.pair .shot,.chart{aspect-ratio:16/10;object-fit:contain}
+.chart{border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;justify-content:center}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin:-8px 0 32px}
+.ba>div:not(.arr){border-radius:10px;padding:18px 20px}
+.bf{background:#0d141b;border:1px solid var(--line)}.af{background:rgba(62,224,160,.08);border:1px solid var(--on)}
+.ba small{font-size:13px;font-weight:700;color:var(--sub)}.af small{color:var(--on)}
+.ba strong{display:block;font-size:28px;letter-spacing:-.02em;line-height:1.25;margin:4px 0 6px}.bf strong{color:var(--sub)}.af strong{color:var(--on)}
+.ba p{margin:0;font-size:15px;color:var(--sub)}
+.arr{align-self:center;font-size:28px;color:var(--on);font-weight:700}
+@media(max-width:820px){.ba{grid-template-columns:1fr}.arr{transform:rotate(90deg);justify-self:center;line-height:1}}
+.code{margin:0;font-size:16px}details .shot+.shot{margin-top:20px}
+@media(max-width:820px){
+ .pair{grid-template-columns:1fr}
+ body{font-size:16px}.about{padding-top:48px}.lead{font-size:17px}.lead br{display:none}.cards{grid-template-columns:1fr}
+article{padding:24px 20px;margin-bottom:64px}article h3{font-size:25px}h2{margin-top:72px}nav .w{gap:16px}
+}
+@media print{nav{position:static}article{break-inside:avoid}}
+@media(max-width:480px){nav .w{gap:12px}.me{font-size:15px;gap:8px}.me img{width:30px;height:30px}nav a{font-size:14px}}
+.notice{background:var(--on);color:var(--dark);text-align:center;font-size:14px;font-weight:600;padding:7px 16px}
+@media print{.notice{display:none}}
+.about{padding:72px 0 8px;text-align:center}
+.about h2{font-size:clamp(40px,6vw,64px);letter-spacing:-.02em;margin:0 0 20px}
+.lead{font-size:20px;line-height:1.8;margin:0 auto 28px;max-width:46em}
+.btns{margin-bottom:56px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:56px}
+.cards div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px 24px;color:var(--on)}
+.cards h3{color:var(--ink);font-size:26px;margin:12px 0 8px}.cards p{color:var(--sub);margin:0}
+.edu{text-align:left;max-width:640px;margin:0 auto}
+.er{display:flex;align-items:center;gap:16px;margin-bottom:16px}.er.gap{margin-top:40px}
+.er p{margin:0}.er b{display:block;font-size:18px}.er span{color:var(--sub);font-size:15px}
+.logo{width:56px;height:56px;flex:none;object-fit:contain;background:#fff;border-radius:8px;padding:5px}
+.kah{margin:96px 0 20px;text-align:center}
+.hero{display:flex;align-items:center;gap:72px;padding:72px 0 24px}
+.photo{width:240px;height:auto;border:3px solid var(--on);border-radius:16px;flex:none}
+.role{color:var(--on);font-size:clamp(32px,4.4vw,48px);font-weight:800;line-height:1.15;margin:0}
+.hero h1{font-size:clamp(32px,4.4vw,48px);font-weight:500;line-height:1.2;margin:0 0 10px}
+.tag{font-size:18px;margin:0 0 20px}
+.icons{display:flex;gap:16px;margin:0 0 28px}.icons a{color:var(--ink)}.icons a:hover{color:var(--on)}
+.ctr{text-align:center;font-size:clamp(34px,4.6vw,48px)}
+.band{margin:96px calc(50% - 50vw) 0;padding:72px calc(50vw - 50%) 80px;background:#121820}
+.band h2{margin-top:0}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{background:var(--bg);border-radius:14px;padding:24px}
+.box h3{color:var(--on);font-size:20px;margin:0 0 16px;padding-bottom:8px;border-bottom:2px solid var(--on)}
+.ci{background:#0d141b;border-left:3px solid var(--on);border-radius:6px;padding:14px 16px;margin-bottom:12px}
+.ci p{display:flex;justify-content:space-between;gap:12px;margin:0 0 4px}.ci i{font-style:normal;color:var(--on);font-size:14px;white-space:nowrap}
+.ci .d{color:var(--on)}.ci em{font-style:normal;font-size:13px;font-weight:700;color:#ff8a4c;background:#2a1a12;border-radius:4px;padding:2px 8px;white-space:nowrap}
+.ci.lg{display:flex;gap:14px;align-items:flex-start}.ci.lg>div{flex:1}
+.clogo{width:48px;height:48px;flex:none;object-fit:contain;background:#fff;border-radius:8px;padding:4px}.clogo.dk{background:#000;padding:2px}
+.ci small{color:var(--sub);font-size:14px;display:block}
+footer{text-align:center}footer .icons{justify-content:center;margin:8px 0 16px}footer small{color:var(--sub)}footer p{margin:0 0 8px}
+body{overflow-x:hidden}
+@media(max-width:820px){.hero{flex-direction:column;text-align:center;gap:28px;padding-top:40px}.photo{width:180px}.icons{justify-content:center}.boxes{grid-template-columns:1fr}.band{padding-top:56px}}
+
+.ka{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ka a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--on);border-radius:10px;padding:20px 22px 18px;transition:transform .15s,box-shadow .15s}
+.ka a:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(62,224,160,.15)}
+.ka b{font-size:14px;color:var(--on);letter-spacing:.02em}
+.ka strong{display:block;font-size:34px;line-height:1.2;letter-spacing:-.03em;margin:6px 0 6px;color:var(--on)}
+.ka s{text-decoration:none;color:var(--sub);font-size:20px;font-weight:600}
+.ka span{font-size:15px;color:var(--sub)}.ka span::after{content:" →";color:var(--on);font-weight:700}
+[id^="k-"]:target{background:rgba(62,224,160,.18);box-shadow:0 0 0 6px rgba(62,224,160,.18);border-radius:4px;transition:background 1s}
+@media(max-width:980px){.ka{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.ka{grid-template-columns:1fr}.ka strong{font-size:30px}}
+.more{display:inline-block;margin-top:20px;padding:11px 18px;border:1px solid var(--on);border-radius:6px;color:var(--on);font-weight:700;text-decoration:none}.more:hover{background:var(--on);color:var(--dark)}
+@media(max-width:820px){.cards{grid-template-columns:1fr}.cards div{padding:28px 20px}}
+.me{white-space:nowrap}@media(max-width:480px){nav a[href="#about"]{display:none}}
+.lang{border:1px solid var(--line);border-radius:4px;padding:3px 8px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="notice">Portfolio update in progress</div>
+<nav><div class="w"><b class="me"><img src="img/profile.jpg" alt="Kihoon Shin" width="36" height="36">KIHOON SHIN</b><a href="#about">About</a><a href="#work">Projects</a><a href="#career">Career</a><a href="#contact">Contact</a><a class="lang" href="index.html" lang="ko">KO</a></div></nav>
+<main class="w">
+<header class="hero">
+<img class="photo" src="img/photo.jpg" alt="Portrait of Kihoon Shin" width="413" height="531">
+<div><p class="role">AI Engineer</p><h1>KIHOON SHIN</h1><p class="tag">Listen to the field, verify with data, ship what gets used.</p>
+<div class="icons"><a href="https://github.com/codingiswine" aria-label="GitHub"><svg viewBox="0 0 16 16" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a href="https://www.linkedin.com/in/darknight" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="mailto:codingiswine@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg></a></div>
+<a class="btn p" href="#contact">Contact Me</a><a class="btn" href="resume-en.html">Resume</a></div>
+</header>
+<section class="about" id="about" aria-labelledby="ab">
+<h2 id="ab">About me</h2>
+<p class="lead">An AI Engineer who listens to real-world problems, verifies with data, and builds tools people keep using.<br>
+In two internships I built 4 AI PoCs and in-house automation tools, and received full-time offers from both companies.</p>
+<div class="cards">
+<div><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><h3>AI Engineering</h3><p>LLM · RAG · LangGraph · FastAPI · Docker</p></div>
+<div><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Data &amp; Automation</h3><p>SARIMAX · Pandas · Selenium · Dashboards</p></div>
+</div>
+<div class="edu">
+<div class="er"><img class="logo" src="img/logo_yonsei.svg" alt=""><p><b>Yonsei University - Physical Therapy</b><span>2012.03 ~ 2014.02</span></p></div>
+<div class="er"><img class="logo" src="img/logo_shingu.svg" alt=""><p><b>Shingu University - Physical Therapy</b><span>2007.03 ~ 2012.02</span></p></div>
+<div class="er gap"><img class="logo" src="img/logo_ictis.png" alt=""><p><b>ICT Innovation Square - Online Coding Study</b><span>2024.04 ~ 2024.10</span></p></div>
+<div class="er"><img class="logo" src="img/logo_aischool.png" alt=""><p><b>AI School - AI Modeling</b><span>2023.06 ~ 2023.12</span></p></div>
+<div class="er"><img class="logo" src="img/logo_yeardream.png" alt=""><p><b>YearDreamSchool - Data Science</b><span>2022.03 ~ 2022.12</span></p></div>
+</div>
+</section>
+<section aria-labelledby="ka"><h2 id="ka" class="kah">Key Achievements</h2><div class="ka">
+<a href="#k-law11"><b>AI Service Development</b><strong>Solo</strong><span>Law11, from planning to deployment testing</span></a>
+<a href="#k-top3"><b>Quality Evaluation</b><strong><s>40.9% →</s> 69.7%</strong><span>Legal retrieval Top-3, 66-question external test set</span></a>
+<a href="#k-mape"><b>Time-Series Forecasting</b><strong><s>9.72% →</s> 4.83%</strong><span>Electricity demand forecast error (MAPE)</span></a>
+<a href="#k-auto"><b>Automation · Dashboards</b><strong><s>6 h →</s> 30 min</strong><span>Daily operations work, per person</span></a>
+<a href="#k-poc"><b>AI PoC</b><strong>4 in 5 months</strong><span>Different domains, planned and built solo</span></a>
+<a href="#k-sec"><b>LLM Security</b><strong>5 entry points</strong><span>Prompt injection mitigated, XSS blocked</span></a>
+</div></section>
+
+<section class="band" id="career" aria-labelledby="cr"><h2 id="cr" class="ctr">Career</h2>
+<div class="boxes">
+<div class="box"><h3>Experience</h3>
+<div class="ci lg"><img class="clogo" src="img/logo_smhrd.png" alt=""><div><p><b>SMHRD (Smart Human Resources Development Institute)</b><i>2026.03 ~ 2026.07</i></p><small>Strategic Business Division · AI Engineer Intern<br>Automated operations such as course setup and assignment/notice posting with an 11-mode tool, cutting daily work from about 6 hours to 30 minutes per person; built an inflow/conversion web dashboard and handed both off to non-developer colleagues, still in use after I left</small></div></div>
+<div class="ci lg" id="k-poc"><img class="clogo" src="img/logo_linkcampus.png" alt=""><div><p><b>Link Campus</b><i>2025.06 ~ 2025.10</i></p><small>AI Development Team · AI Engineer Intern<br>Planned, proposed, designed and built 4 AI PoCs in different domains (legal chatbot, electricity forecasting, Nongdam, FMS) solo over 5 months</small></div></div>
+</div>
+<div class="box"><h3>Awards</h3>
+<div class="ci"><p><b class="d">2023.12</b><em>Excellence Award</em></p><small>AI School Capstone Project · Deepfake Detection (team of 7)</small></div>
+<div class="ci"><p><b class="d">2023.11</b><em>Top Excellence Award</em></p><small>AI School Coding Festival · Team Coding Contest (team of 7)</small></div>
+<div class="ci"><p><b class="d">2023.08</b><em>Excellence Award</em></p><small>AI School Core Project · World Happiness Index Analysis (team of 6)</small></div>
+</div>
+<div class="box"><h3>Certification</h3>
+<div class="ci"><p><b>Microsoft Azure AI Fundamentals (AI-900)</b><i>2023</i></p><small>Microsoft</small></div>
+<div class="ci"><p><b>Industrial Engineer Office Automation</b><i>2013</i></p><small>HRD Korea</small></div>
+<div class="ci"><p><b>Licensed Physical Therapist</b><i>2012</i></p><small>Ministry of Health and Welfare</small></div>
+</div>
+<div class="box"><h3>Volunteering</h3>
+<div class="ci"><p><b>BBB KOREA (NGO)</b><i>2012.10 ~ Present</i></p><small>Nonprofit registered with the Ministry of Culture, Sports and Tourism · Phone interpretation volunteer for 14 years</small></div>
+<div class="ci"><p><b>Home-Visit Physical Therapy</b><i>2012.10 ~ 2013.06</i></p><small>Wonju Volunteer Center</small></div>
+<div class="ci"><p><b>GHANA NGO</b><i>2004.07 ~ 2005.10</i></p><small>GHANA WAM · Children Education &amp; Community Supporting</small></div>
+</div>
+</div></section>
+<h2 id="work" class="ctr">Projects</h2>
+
+<article>
+<h3>Law11: A Legal Chatbot That Cites the Statutes</h3>
+<p class="meta" id="k-law11">Personal project · 2026.05 ~ ongoing · Solo developer</p>
+<div class="pair">
+<figure><img class="shot" src="img/law11_live.webp" alt="Law11 finding the relevant articles and drafting an answer to a question on scaffolding safety standards"><figcaption>Live screen: ask a question, get an answer backed by the cited articles</figcaption></figure>
+<figure><div class="chart"><div class="bar"><p><span>Before</span><b>40.9%</b></p><i style="width:40.9%"></i></div><div class="bar on"><p><span>After</span><b>69.7%</b></p><i style="width:69.7%"></i></div></div><figcaption>Legal retrieval Top-3 accuracy, higher is better. 66-question external test set</figcaption></figure>
+</div>
+<dl><dt>Problem</dt><dd>Safety officers searched paper documents and the web for legal grounds by hand</dd>
+<dt>Solution</dt><dd>3-stage RAG: exact article matching, then vector search, then web search</dd>
+<dt>Result</dt><dd id="k-top3">External test set Top-3 <b>40.9% → 69.7%</b>, 100% success with 20 concurrent users</dd></dl>
+<p class="tech">Python · FastAPI · React · PostgreSQL · Qdrant · Docker · AWS EC2</p>
+<p class="code"><a href="https://github.com/codingiswine/law11">View code on GitHub</a></p>
+<details><summary>Details and architecture</summary>
+<ul><li>First fixed 13 wrong answers in the 30-question evaluation set</li><li>Measured and removed a reranking step that dropped Top-1 from 66.7% to 13.3%</li><li>Found and fixed 4 defects by injecting failures into 5 dependencies; 286 automated tests prevent regressions</li><li id="k-sec">Mitigated prompt injection at the 5 places where external text enters prompts; closed an API that exposed other users' chat lists and a stored XSS</li><li>Limitation: validation with real user questions is the next step</li></ul>
+<img class="shot" loading="lazy" src="img/law11_demo.webp" alt="Law11 demo">
+<img class="shot" loading="lazy" src="img/1123law11_architecture.svg" alt="Law11 architecture">
+<a class="more" href="https://codingiswine.notion.site/Portfolio-AI-Engineer-KIHOON-SHIN-332c2fb2a73e80beaba8ed9d26729524#3a5c2fb2a73e80dfb510d2d968f5525f" target="_blank" rel="noopener">Read more in the full portfolio (Korean) →</a>
+</details>
+</article>
+
+<article>
+<h3>Education Operations Automation and Data Dashboard</h3>
+<p class="meta">SMHRD · 2026.03 ~ 2026.07 · Solo developer</p>
+<div class="pair">
+<figure><img class="shot" loading="lazy" src="img/lms_tool.png" alt="LMS automation tool with buttons for course setup, course registration, messaging and progress checks"><figcaption>LMS automation tool. Test version shown; the production version is in internal use</figcaption></figure>
+<figure><img class="shot" loading="lazy" src="img/smhrd_dashboard.png" alt="Inflow/conversion dashboard showing total inflow, conversion rate and monthly trends"><figcaption>Inflow/conversion dashboard. All figures are sample data</figcaption></figure>
+</div>
+<div class="ba"><div class="bf"><small>Before</small><strong>About 6 h a day</strong><p>One person repeated course setup, assignment/notice posting and inflow tallying by hand</p></div><div class="arr" aria-hidden="true">→</div><div class="af"><small>After</small><strong>30 min</strong><p>Handled by an 11-mode automation tool and a web dashboard, still in use after I left</p></div></div>
+<dl><dt>Problem</dt><dd>Course setup, assignment posting and inflow tallying were repeated by hand every day</dd>
+<dt>Solution</dt><dd>Built an automation tool with 11 run modes and a web dashboard</dd>
+<dt>Result</dt><dd id="k-auto">Daily work per person <b>about 6 h → 30 min</b>, still in use after I left</dd></dl>
+<p class="tech">Python · Selenium · gspread · Google Apps Script · Chart.js</p>
+<p class="code">GitHub private (in internal use)</p>
+<details><summary>Details and architecture</summary>
+<ul><li>Did the operations work myself to learn the flow, then proposed automation to my senior</li><li>Got my senior's sign-off at each step before building the next feature</li><li>Saves a screenshot at the point of failure automatically, in case a site UI change breaks a run</li><li>Wrote a 10-step guide and trained non-developer colleagues to take it over</li><li>Limitation: the dashboard's effect on inflow growth was not measured</li></ul>
+<img class="shot" loading="lazy" src="img/1123smhrd_architecture.svg" alt="Operations automation and dashboard architecture">
+<a class="more" href="https://codingiswine.notion.site/Portfolio-AI-Engineer-KIHOON-SHIN-332c2fb2a73e80beaba8ed9d26729524#3a6c2fb2a73e8063a334c54682b7a33c" target="_blank" rel="noopener">Read more in the full portfolio (Korean) →</a>
+</details>
+</article>
+
+<article>
+<h3>Electricity Demand Forecasting for Seoul Districts</h3>
+<p class="meta">Link Campus · 2025.07 ~ 2025.08, revised after leaving · Solo developer</p>
+<div class="pair">
+<figure><img class="shot" loading="lazy" src="img/electricity_result.png" alt="Chart comparing actual and predicted monthly electricity usage in 2024"><figcaption>2024 actual (blue) vs. predicted (orange). Actual usage figures are confidential</figcaption></figure>
+<figure><div class="chart"><div class="bar"><p><span>Baseline SARIMA</span><b>9.72%</b></p><i style="width:100%"></i></div><div class="bar"><p><span>+ Cooling/heating degree days</span><b>5.65%</b></p><i style="width:58.1%"></i></div><div class="bar on"><p><span>AIC-based search</span><b>4.83%</b></p><i style="width:49.7%"></i></div></div><figcaption>Forecast error (MAPE), lower is better. Revised after leaving</figcaption></figure>
+</div>
+<dl><dt>Problem</dt><dd>Buying power in advance is cheaper, but without a usage forecast the client hesitated</dd>
+<dt>Solution</dt><dd>SARIMAX time-series model using weather data</dd>
+<dt>Result</dt><dd id="k-mape">Forecast error (MAPE) <b>9.72% → 4.83%</b>, about 50% lower</dd></dl>
+<p class="tech">Python · Pandas · statsmodels · Prophet · XGBoost · TensorFlow</p>
+<p class="code"><a href="https://github.com/codingiswine/electricity_prediction_poc">View code on GitHub</a></p>
+<details><summary>Details and architecture</summary>
+<ul><li>Dropped Random Forest despite its lowest average error, because it underpredicted the summer peak by about 16%</li><li>After leaving, found I had tuned settings on the test set and switched to AIC-based selection</li><li>Limitation: the same test set was used for selection and evaluation; a separate validation period is needed</li></ul>
+<img class="shot" loading="lazy" src="img/1123electricity_architecture.svg" alt="Electricity forecasting architecture">
+<a class="more" href="https://codingiswine.notion.site/Portfolio-AI-Engineer-KIHOON-SHIN-332c2fb2a73e80beaba8ed9d26729524#3a6c2fb2a73e8024a8e3de9b3773fa25" target="_blank" rel="noopener">Read more in the full portfolio (Korean) →</a>
+</details>
+</article>
+
+<article>
+<h3>Nongdam: Auto-Generated Sales Content for Farm Produce</h3>
+<p class="meta">Link Campus · 2025.08 ~ 2025.09 · Solo developer</p>
+<div class="pair">
+<figure><img class="shot" loading="lazy" src="img/nongdam_tool.png" alt="Product description generated from apple, 3 kg and its features"><figcaption>Enter name, weight and features to generate a description</figcaption></figure>
+<figure><img class="shot" loading="lazy" src="img/nongdam_apple.jpg" alt="AI-generated apple product image"><figcaption>Product image generated next</figcaption></figure>
+</div>
+<dl><dt>Problem</dt><dd>Older farmers struggle to write product descriptions and make images</dd>
+<dt>Solution</dt><dd>Generates a description and image from just name, weight and features</dd>
+<dt>Result</dt><dd><b>Positive feedback</b> from a rural e-commerce trainer at the demo</dd></dl>
+<p class="tech">Python · GPT-4o · DALL-E 3 · PyTorch · KR-ELECTRA · Gradio</p>
+<p class="code"><a href="https://github.com/codingiswine/live_commerce_for_elder_farmers">View code on GitHub</a></p>
+<details><summary>Details and architecture</summary>
+<ul><li>GPT-4o writes the description, then DALL-E 3 creates the image</li><li>Fine-tuned KR-ELECTRA to classify 44 emotions, validation micro-F1 0.6105</li><li>Limitation: the 5 features run separately, and the fine-tuned model is not connected to the review analysis tool</li></ul>
+<img class="shot" loading="lazy" src="img/1123nongdam_architecture.svg" alt="Nongdam architecture">
+<a class="more" href="https://codingiswine.notion.site/Portfolio-AI-Engineer-KIHOON-SHIN-332c2fb2a73e80beaba8ed9d26729524#3a6c2fb2a73e80c89902ee6cb6da62ea" target="_blank" rel="noopener">Read more in the full portfolio (Korean) →</a>
+</details>
+</article>
+
+<article>
+<h3>FMS: Knowledge Graph from Facility Work Logs</h3>
+<p class="meta">Link Campus · 2025.06 ~ 2025.07 · Solo developer</p>
+<div class="pair">
+<figure><img class="shot" loading="lazy" src="img/fms_graph.png" alt="Knowledge graph linking facility work logs"><figcaption>Knowledge graph built from one month of work logs</figcaption></figure>
+<figure><img class="shot" loading="lazy" src="img/fms_chatbot.png" alt="Asked about restroom work, the demo answers with dates and details in sentences"><figcaption>Demo answering questions about work records in sentences. Names hidden</figcaption></figure>
+</div>
+<div class="ba"><div class="bf"><small>Before</small><strong>Logs that just pile up</strong><p>HWP, Excel and PDF work logs piled up like diaries; finding a record meant opening files one by one</p></div><div class="arr" aria-hidden="true">→</div><div class="af"><small>After</small><strong>A chatbot you can ask</strong><p>An ontology links locations, workers and materials, so a plain-language question finds the record</p></div></div>
+<dl><dt>Problem</dt><dd>HWP, Excel and PDF work logs were only stored, like diaries, so records were hard to find</dd>
+<dt>Solution</dt><dd>Extracted locations, workers and materials into an ontology-based knowledge graph</dd>
+<dt>Result</dt><dd><b>Ask in plain language</b>, like a chatbot; the question becomes SPARQL and the answer comes from the records</dd></dl>
+<p class="tech">Python · GPT-4o · rdflib · Protégé · pyvis · Chroma</p>
+<p class="code"><a href="https://github.com/codingiswine/fms_ontology_poc">View code on GitHub</a></p>
+<details><summary>Details and architecture</summary>
+<ul><li>Regex extracts attributes from the logs and converts them into an RDF knowledge graph automatically</li><li>Two query paths: question to SPARQL for graph lookup, and vector search for sentence answers</li><li>Limitation: based on one month of electrical team logs; extraction and conversion accuracy were not measured</li></ul>
+<img class="shot" loading="lazy" src="img/1123fms_architecture.svg" alt="FMS ontology architecture">
+<a class="more" href="https://codingiswine.notion.site/Portfolio-AI-Engineer-KIHOON-SHIN-332c2fb2a73e80beaba8ed9d26729524#3a6c2fb2a73e80d6b797e9884200aa76" target="_blank" rel="noopener">Read more in the full portfolio (Korean) →</a>
+</details>
+</article>
+
+<article>
+<h3>Fly Theater: An AI Agent for Movie Booking</h3>
+<p class="meta">Personal project · 2026.12 ~ in progress · Solo developer</p>
+<div class="pair">
+<figure><img class="shot" loading="lazy" src="img/fly_agent.webp" alt="AI agent finding a showtime and seats and booking them"><figcaption>Live screen: the AI operates the site to book</figcaption></figure>
+<figure><img class="shot" loading="lazy" src="img/fly_seats.png" alt="Fly Theater screen for choosing party size and seats"><figcaption>Seat selection on the booking site I built</figcaption></figure>
+</div>
+<dl><dt>Problem</dt><dd>Booking a movie means hunting for showtimes and seats across several screens</dd>
+<dt>Solution</dt><dd>The AI reads the screen and suggests showtimes and seats</dd>
+<dt>Result</dt><dd>Once the user approves, it books <b>up to the payment page</b></dd></dl>
+<p class="tech">TypeScript · Express · Prisma · PostgreSQL · Docker · OpenAI API</p>
+<p class="code"><a href="https://github.com/codingiswine/fly-theater">View code on GitHub</a></p>
+<details><summary>Details and architecture</summary>
+<ul><li>The server, not the AI, decides whether the user approved; before approval the AI can only view the screen</li><li>The AI cannot press the pay button; the user does</li><li>Limitation: full-scenario evaluation of the current design is still to come</li></ul>
+<img class="shot" loading="lazy" src="img/fly_theater_architecture.svg" alt="Fly Theater architecture">
+<a class="more" href="https://codingiswine.notion.site/Portfolio-AI-Engineer-KIHOON-SHIN-332c2fb2a73e80beaba8ed9d26729524#438c2fb2a73e80dc903efe819d6e7004" target="_blank" rel="noopener">Read more in the full portfolio (Korean) →</a>
+</details>
+</article>
+
+</main>
+<footer id="contact"><div class="w"><h2>Let's talk</h2>
+<p><a href="mailto:codingiswine@gmail.com">codingiswine@gmail.com</a></p>
+<div class="icons"><a href="https://github.com/codingiswine" aria-label="GitHub"><svg viewBox="0 0 16 16" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a href="https://www.linkedin.com/in/darknight" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="mailto:codingiswine@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg></a></div>
+<p><a href="https://bit.ly/portfolio_KIHOON-SHIN">Full portfolio (Notion, Korean)</a></p>
+<small>© KIHOON SHIN · All rights reserved</small></div></footer>
+<script>/* open collapsed details when a summary card is clicked */
+function openT(){var t=location.hash&&document.getElementById(location.hash.slice(1));var d=t&&t.closest("details");if(d){d.open=true;t.scrollIntoView({block:"center"})}}
+addEventListener("hashchange",openT);openT();</script>
+</body>
+</html>
