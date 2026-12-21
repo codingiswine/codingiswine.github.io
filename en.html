@@ -276,12 +276,12 @@ In two internships I built 4 AI PoCs and in-house automation tools, and received
 <figure><img class="shot" loading="lazy" src="img/fly_seats.png" alt="Fly Theater screen for choosing party size and seats"><figcaption>Seat selection on the booking site I built</figcaption></figure>
 </div>
 <dl><dt>Problem</dt><dd>Booking a movie means hunting for showtimes and seats across several screens</dd>
-<dt>Solution</dt><dd>The AI reads the screen and suggests showtimes and seats</dd>
+<dt>Solution</dt><dd>The AI reads the screen and clicks through it to find and suggest showtimes and seats</dd>
 <dt>Result</dt><dd>Once the user approves, it books <b>up to the payment page</b></dd></dl>
-<p class="tech">TypeScript · Express · Prisma · PostgreSQL · Docker · OpenAI API</p>
+<p class="tech">TypeScript · Express · EJS · Prisma · PostgreSQL · Docker · OpenAI API(tool calling) · Jest</p>
 <p class="code"><a href="https://github.com/codingiswine/fly-theater">View code on GitHub</a></p>
 <details><summary>Details and architecture</summary>
-<ul><li>The server, not the AI, decides whether the user approved; before approval the AI can only view the screen</li><li>The AI cannot press the pay button; the user does</li><li>Limitation: full-scenario evaluation of the current design is still to come</li></ul>
+<ul><li>The server, not the AI, decides whether the user approved; before approval the AI can only view movie, schedule and seat pages</li><li>Every click passes a policy gate that checks it against the screen snapshot stored on the server</li><li>The pay button is left out of what the AI can see, so the user presses it</li><li>On-screen text is treated as data, not instructions, so hidden instructions in movie descriptions are ignored</li><li>138 automated tests cover the booking flow and agent behavior</li><li>Earlier design, 30-scenario evaluation: gpt-5.4 passed 28/30 with 0 unapproved actions</li><li>Limitation: the full 30-scenario evaluation of the current screen-driven design is still to come</li></ul>
 <img class="shot" loading="lazy" src="img/fly_theater_architecture.svg" alt="Fly Theater architecture">
 <a class="more" href="https://codingiswine.notion.site/Portfolio-AI-Engineer-KIHOON-SHIN-332c2fb2a73e80beaba8ed9d26729524#438c2fb2a73e80dc903efe819d6e7004" target="_blank" rel="noopener">Read more in the full portfolio (Korean) →</a>
 </details>
