@@ -45,11 +45,14 @@ footer{padding:32px 0 64px}
 .notice{background:var(--on);color:var(--dark);text-align:center;font-size:14px;font-weight:600;padding:7px 16px}
 @media print{.notice{display:none}}
 .lang{border:1px solid var(--line);border-radius:4px;padding:3px 8px;font-weight:700}
+.pdfmsg{max-width:960px;margin:16px auto 0;padding:16px 20px;border:1px solid var(--on);border-radius:8px;background:rgba(62,224,160,.08);text-align:center;font-weight:600}
+@media print{main{display:none}.pdfmsg{display:block!important;border:0}}
 </style>
 </head>
 <body>
 <div class="notice">Portfolio update in progress</div>
-<nav><div class="w"><b class="me"><img src="img/profile.jpg" alt="Kihoon Shin" width="36" height="36">KIHOON SHIN</b><a href="en.html">Portfolio</a><a class="lang" href="resume.html" lang="ko">KO</a><button onclick="print()">Save as PDF</button></div></nav>
+<nav><div class="w"><b class="me"><img src="img/profile.jpg" alt="Kihoon Shin" width="36" height="36">KIHOON SHIN</b><a href="en.html">Portfolio</a><a class="lang" href="resume.html" lang="ko">KO</a><button onclick="pdfmsg.hidden=!pdfmsg.hidden">Save as PDF</button></div></nav>
+<p class="pdfmsg" id="pdfmsg" hidden>For a PDF copy, please email <a href="mailto:codingiswine@gmail.com">codingiswine@gmail.com</a> with your company name and contact email.<br>I will send my resume and portfolio as PDF files.</p>
 <main class="w">
 <header>
 <h1>KIHOON SHIN</h1>
