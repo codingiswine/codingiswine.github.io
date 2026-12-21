@@ -217,7 +217,7 @@ In two internships I built 4 AI PoCs and in-house automation tools, and received
 <figure><img class="shot" loading="lazy" src="img/electricity_result.png" alt="Chart comparing actual and predicted monthly electricity usage in 2024"><figcaption>2024 actual (blue) vs. predicted (orange). Actual usage figures are confidential</figcaption></figure>
 <figure><div class="chart"><div class="bar"><p><span>Baseline SARIMA</span><b>9.72%</b></p><i style="width:100%"></i></div><div class="bar"><p><span>+ Cooling/heating degree days</span><b>5.65%</b></p><i style="width:58.1%"></i></div><div class="bar on"><p><span>AIC-based search</span><b>4.83%</b></p><i style="width:49.7%"></i></div></div><figcaption>Forecast error (MAPE), lower is better. Revised after leaving</figcaption></figure>
 </div>
-<dl><dt>Problem</dt><dd>Buying power in advance is cheaper, but without a usage forecast the client hesitated</dd>
+<dl><dt>Problem</dt><dd>Buying power in advance is cheaper, but with no way to forecast usage the client was not buying in advance</dd>
 <dt>Solution</dt><dd>SARIMAX time-series model using weather data</dd>
 <dt>Result</dt><dd id="k-mape">Forecast error (MAPE) <b>9.72% → 4.83%</b>, about 50% lower</dd></dl>
 <p class="tech">Python · Pandas · statsmodels · Prophet · XGBoost · TensorFlow</p>

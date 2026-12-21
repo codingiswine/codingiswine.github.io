@@ -217,7 +217,7 @@ body{overflow-x:hidden}
 <figure><img class="shot" loading="lazy" src="img/electricity_result.png" alt="2024년 월별 전력 사용량의 실제값과 예측값을 비교한 그래프"><figcaption>2024년 실제값(파랑)과 예측값(주황). 실제 사용량 수치는 비공개</figcaption></figure>
 <figure><div class="chart"><div class="bar"><p><span>기본 SARIMA</span><b>9.72%</b></p><i style="width:100%"></i></div><div class="bar"><p><span>냉방·난방도일 반영</span><b>5.65%</b></p><i style="width:58.1%"></i></div><div class="bar on"><p><span>AIC 기준 탐색</span><b>4.83%</b></p><i style="width:49.7%"></i></div></div><figcaption>예측 오차(MAPE), 낮을수록 좋음. 퇴사 후 재정리 기준</figcaption></figure>
 </div>
-<dl><dt>문제</dt><dd>전력 선구매가 더 싸지만 사용량을 예측하지 못해 망설임</dd>
+<dl><dt>문제</dt><dd>전력 선구매가 더 싸지만 사용량 예측 수단이 없어 선구매를 하지 않고 있었음</dd>
 <dt>해결</dt><dd>기상 데이터를 반영한 SARIMAX 시계열 모델</dd>
 <dt>결과</dt><dd id="k-mape">예측 오차(MAPE) <b>9.72% → 4.83%</b>, 약 50% 감소</dd></dl>
 <p class="tech">Python · Pandas · statsmodels · Prophet · XGBoost · TensorFlow</p>
