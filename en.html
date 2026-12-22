@@ -191,6 +191,28 @@ In two internships I built 4 AI PoCs and in-house automation tools, and received
 </article>
 
 <article>
+<h3>P's Day: A Movie Booking Service</h3>
+<p class="meta">Personal project · 2026.12 ~ in progress · Solo developer</p>
+<div class="pair">
+<figure><img class="shot" loading="lazy" src="img/pday_demo.gif?v=3" alt="Filling in movie, date, time and place in a sentence to get a nearby Lotte Cinema showtime and directions"><figcaption>Fill in one sentence to get a real Lotte Cinema showtime and directions</figcaption></figure>
+<figure><img class="shot" loading="lazy" src="img/pday_now.png" alt="Three movies you can still catch if you leave now from Gangnam Station"><figcaption>Three movies you can catch if you leave now, from a location alone</figcaption></figure>
+</div>
+<dl><dt>Problem</dt><dd>Seeing a movie today means opening each nearby theater's schedule and comparing showtimes, seats left and directions by hand</dd>
+<dt>Solution</dt><dd>From a place and a time window, it gathers <b>real showtimes</b> at nearby Lotte Cinemas and picks one; with no movie chosen, it suggests <b>three movies you can catch if you leave now</b></dd>
+<dt>Result</dt><dd>The booking page for the chosen movie and directions (transit, car with taxi fare, walking) on one screen. Seats and payment happen on Lotte Cinema's site</dd></dl>
+<p class="tech">TypeScript · Express · EJS · OpenAI API(tool calling) · Kakao Local API · TMAP API · Jest</p>
+<p class="code"><a href="https://github.com/codingiswine/p-day">View code on GitHub</a></p>
+<details><summary>Details and architecture</summary>
+<ul><li>With a movie chosen: filters showtimes at the 5 nearest theaters within 20 km by time and seats left; the AI only returns a candidate number and a reason. Theater, time and seat counts shown are always real data</li><li>If the AI returns an out-of-range number or the call fails, a rule takes over: nearest first, earlier showtime on ties</li><li>With no movie chosen: starting from the nearest theater, the earliest showing per movie that starts after "now + travel time + 5 min", three movies, no AI call</li><li>Dates, times and movie names are parsed in code, without an LLM ("듄3" → "Dune: Part Three")</li><li>The transit API allows 10 free calls a day, so it is called only when directions are opened, and skipped when the walk is under 15 minutes</li><li>CGV blocks server requests (403) and Megabox disallows crawling in robots.txt, so both are excluded. Lotte Cinema is read through its public lookup endpoint and responses are not stored</li><li>One real run each: showtime pick about 3 s (AI input 515, output 54 tokens), movies-you-can-catch-now about 0.5 s. 67 automated tests with no external calls</li><li>Limitations: Lotte Cinema only, theater and showtime must be picked again on the booking page, travel time is estimated from distance, recommendation quality not yet evaluated</li><li>Previous version (Fly Theater): the AI clicked through a mock theater site I built, up to the payment page. Rebuilt because mock data is not usable in real life and one booking took about 43k tokens</li></ul>
+<img class="shot" loading="lazy" src="img/pday_architecture.svg" alt="P's Day architecture (Korean)">
+<h4 style="margin:32px 0 8px">Previous version: Fly Theater</h4>
+<p class="meta">The AI clicked through a mock theater site I built, up to the payment page</p>
+<img class="shot" loading="lazy" src="img/fly_agent.webp" alt="Previous version, Fly Theater: AI agent finding a showtime and seats and booking them">
+<a class="more" href="https://codingiswine.notion.site/Portfolio-AI-Engineer-KIHOON-SHIN-332c2fb2a73e80beaba8ed9d26729524#438c2fb2a73e80dc903efe819d6e7004" target="_blank" rel="noopener">Read more in the full portfolio (Korean) →</a>
+</details>
+</article>
+
+<article>
 <h3>Education Operations Automation and Data Dashboard</h3>
 <p class="meta">SMHRD · 2026.03 ~ 2026.07 · Solo developer</p>
 <div class="pair">
@@ -265,28 +287,6 @@ In two internships I built 4 AI PoCs and in-house automation tools, and received
 <ul><li>Regex extracts attributes from the logs and converts them into an RDF knowledge graph automatically</li><li>Two query paths: question to SPARQL for graph lookup, and vector search for sentence answers</li><li>Limitation: based on one month of electrical team logs; extraction and conversion accuracy were not measured</li></ul>
 <img class="shot" loading="lazy" src="img/1123fms_architecture.svg" alt="FMS ontology architecture">
 <a class="more" href="https://codingiswine.notion.site/Portfolio-AI-Engineer-KIHOON-SHIN-332c2fb2a73e80beaba8ed9d26729524#3a6c2fb2a73e80d6b797e9884200aa76" target="_blank" rel="noopener">Read more in the full portfolio (Korean) →</a>
-</details>
-</article>
-
-<article>
-<h3>P's Day: A Movie Booking Service</h3>
-<p class="meta">Personal project · 2026.12 ~ in progress · Solo developer</p>
-<div class="pair">
-<figure><img class="shot" loading="lazy" src="img/pday_demo.gif?v=3" alt="Filling in movie, date, time and place in a sentence to get a nearby Lotte Cinema showtime and directions"><figcaption>Fill in one sentence to get a real Lotte Cinema showtime and directions</figcaption></figure>
-<figure><img class="shot" loading="lazy" src="img/pday_now.png" alt="Three movies you can still catch if you leave now from Gangnam Station"><figcaption>Three movies you can catch if you leave now, from a location alone</figcaption></figure>
-</div>
-<dl><dt>Problem</dt><dd>Seeing a movie today means opening each nearby theater's schedule and comparing showtimes, seats left and directions by hand</dd>
-<dt>Solution</dt><dd>From a place and a time window, it gathers <b>real showtimes</b> at nearby Lotte Cinemas and picks one; with no movie chosen, it suggests <b>three movies you can catch if you leave now</b></dd>
-<dt>Result</dt><dd>The booking page for the chosen movie and directions (transit, car with taxi fare, walking) on one screen. Seats and payment happen on Lotte Cinema's site</dd></dl>
-<p class="tech">TypeScript · Express · EJS · OpenAI API(tool calling) · Kakao Local API · TMAP API · Jest</p>
-<p class="code"><a href="https://github.com/codingiswine/p-day">View code on GitHub</a></p>
-<details><summary>Details and architecture</summary>
-<ul><li>With a movie chosen: filters showtimes at the 5 nearest theaters within 20 km by time and seats left; the AI only returns a candidate number and a reason. Theater, time and seat counts shown are always real data</li><li>If the AI returns an out-of-range number or the call fails, a rule takes over: nearest first, earlier showtime on ties</li><li>With no movie chosen: starting from the nearest theater, the earliest showing per movie that starts after "now + travel time + 5 min", three movies, no AI call</li><li>Dates, times and movie names are parsed in code, without an LLM ("듄3" → "Dune: Part Three")</li><li>The transit API allows 10 free calls a day, so it is called only when directions are opened, and skipped when the walk is under 15 minutes</li><li>CGV blocks server requests (403) and Megabox disallows crawling in robots.txt, so both are excluded. Lotte Cinema is read through its public lookup endpoint and responses are not stored</li><li>One real run each: showtime pick about 3 s (AI input 515, output 54 tokens), movies-you-can-catch-now about 0.5 s. 67 automated tests with no external calls</li><li>Limitations: Lotte Cinema only, theater and showtime must be picked again on the booking page, travel time is estimated from distance, recommendation quality not yet evaluated</li><li>Previous version (Fly Theater): the AI clicked through a mock theater site I built, up to the payment page. Rebuilt because mock data is not usable in real life and one booking took about 43k tokens</li></ul>
-<img class="shot" loading="lazy" src="img/pday_architecture.svg" alt="P's Day architecture (Korean)">
-<h4 style="margin:32px 0 8px">Previous version: Fly Theater</h4>
-<p class="meta">The AI clicked through a mock theater site I built, up to the payment page</p>
-<img class="shot" loading="lazy" src="img/fly_agent.webp" alt="Previous version, Fly Theater: AI agent finding a showtime and seats and booking them">
-<a class="more" href="https://codingiswine.notion.site/Portfolio-AI-Engineer-KIHOON-SHIN-332c2fb2a73e80beaba8ed9d26729524#438c2fb2a73e80dc903efe819d6e7004" target="_blank" rel="noopener">Read more in the full portfolio (Korean) →</a>
 </details>
 </article>
 
