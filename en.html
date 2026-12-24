@@ -191,22 +191,22 @@ In two internships I built 4 AI PoCs and in-house automation tools, and received
 </article>
 
 <article>
-<h3>P's Day: A Movie Booking Service</h3>
+<h3>P's Day: Movie Picks from Real Theater Data</h3>
 <p class="meta">Personal project · 2026.12 ~ in progress · Solo developer</p>
 <div class="pair">
-<figure><img class="shot" loading="lazy" src="img/pday_demo.gif?v=3" alt="Filling in movie, date, time and place in a sentence to get a nearby Lotte Cinema showtime and directions"><figcaption>Fill in one sentence to get a real Lotte Cinema showtime and directions</figcaption></figure>
-<figure><img class="shot" loading="lazy" src="img/pday_now.png" alt="Three movies you can still catch if you leave now from Gangnam Station"><figcaption>Three movies you can catch if you leave now, from a location alone</figcaption></figure>
+<figure><img class="shot" loading="lazy" src="img/pday_demo.gif?v=4" alt="Filling in movie, date, time and place in a sentence to get nearby Lotte Cinema showtimes and directions"><figcaption>Fill in one sentence to get real Lotte Cinema showtimes and directions</figcaption></figure>
+<figure><img class="shot" loading="lazy" src="img/pday_now.png?v=2" alt="From a location alone, one movie you can catch if you leave now plus two later showings"><figcaption>From a location alone: one movie you can catch if you leave now, plus two later showings</figcaption></figure>
 </div>
 <dl><dt>Problem</dt><dd>Seeing a movie today means opening each nearby theater's schedule and comparing showtimes, seats left and directions by hand</dd>
-<dt>Solution</dt><dd>From a place and a time window, it gathers <b>real showtimes</b> at nearby Lotte Cinemas and picks one; with no movie chosen, it suggests <b>three movies you can catch if you leave now</b></dd>
-<dt>Result</dt><dd>The booking page for the chosen movie and directions (transit, car with taxi fare, walking) on one screen. Seats and payment happen on Lotte Cinema's site</dd></dl>
-<p class="tech">TypeScript · Express · EJS · OpenAI API(tool calling) · Kakao Local API · TMAP API · Jest</p>
+<dt>Solution</dt><dd>Picks showtimes at 134 real Lotte Cinemas <b>by rules</b> and adds directions. The AI is called once, only to turn a sentence into form values</dd>
+<dt>Result</dt><dd>Sentence parsing on 22 scenarios: <b>gpt-5.4-mini 22/22</b> (gpt-5.4 15/22); form input needs no AI call, 2.3–2.5 s</dd></dl>
+<p class="tech">Python · FastAPI · Jinja2 · OpenAI API (structured output) · Kakao Local API · TMAP API · pytest</p>
 <p class="code"><a href="https://github.com/codingiswine/p-day">View code on GitHub</a></p>
 <details><summary>Details and architecture</summary>
-<ul><li>With a movie chosen: filters showtimes at the 5 nearest theaters within 20 km by time and seats left; the AI only returns a candidate number and a reason. Theater, time and seat counts shown are always real data</li><li>If the AI returns an out-of-range number or the call fails, a rule takes over: nearest first, earlier showtime on ties</li><li>With no movie chosen: starting from the nearest theater, the earliest showing per movie that starts after "now + travel time + 5 min", three movies, no AI call</li><li>Dates, times and movie names are parsed in code, without an LLM ("듄3" → "Dune: Part Three")</li><li>The transit API allows 10 free calls a day, so it is called only when directions are opened, and skipped when the walk is under 15 minutes</li><li>CGV blocks server requests (403) and Megabox disallows crawling in robots.txt, so both are excluded. Lotte Cinema is read through its public lookup endpoint and responses are not stored</li><li>One real run each: showtime pick about 3 s (AI input 515, output 54 tokens), movies-you-can-catch-now about 0.5 s. 75 automated tests with no external calls</li><li>Limitations: Lotte Cinema only, theater and showtime must be picked again on the booking page, travel time is estimated from distance, recommendation quality not yet evaluated</li><li>Previous version (Fly Theater): the AI clicked through a mock theater site I built, up to the payment page. Rebuilt because mock data is not usable in real life and one booking took about 43k tokens</li></ul>
-<img class="shot" loading="lazy" src="img/pday_architecture.svg" alt="P's Day architecture (Korean)">
+<ul><li>Fill in movie, date, time and place, or say it in one sentence: it shows up to three showings, one per movie, at the 5 nearest theaters within 20 km, starting within 30 minutes of the given time (widened to 60, then 120, if there are fewer than three)</li><li>Theater, time and seat counts are shown exactly as fetched. The AI output is fixed by a JSON schema and must pass the same checks as form input</li><li>Agent loop decided by a bar set in advance: added only if failures appear that can be solved only by choosing the next lookup from a previous result. There were 0, so no loop</li><li>All 8 failures were parsing errors. After a one-line rule fix and two prompt lines, mini scored 22/22 at 394 tokens per request on average. The larger model was not more accurate, so mini is the default</li><li>When the same place name exists in several regions it asks which one ("충장로": Goyang, Ansan, Dangjin, Gwangju); transit directions list where to board and get off</li><li>From a location alone: the earliest showing at the nearest theater that starts after "now + travel time + 5 min", plus two later showings. No AI call, 1.2 s</li><li>CGV blocks server requests (403) and Megabox disallows crawling in robots.txt, so both are excluded. Lotte Cinema is read through its public lookup endpoint and responses are not stored. 114 automated tests with no external calls</li><li>Limitations: Lotte Cinema only, the showtime must be clicked again on Lotte's schedule page, travel time is estimated from distance, not yet evaluated on real user sentences</li></ul>
+<img class="shot" loading="lazy" src="img/1224p_day_architecture.svg" alt="P's Day architecture (Korean)">
 <h4 style="margin:32px 0 8px">Previous version: Fly Theater</h4>
-<p class="meta">The AI clicked through a mock theater site I built, up to the payment page</p>
+<p class="meta">The AI called tools on a mock theater site I built, up to the payment step. 0 unapproved actions across 30 scenarios. Rebuilt because mock data is not usable in real life</p>
 <img class="shot" loading="lazy" src="img/fly_agent.webp" alt="Previous version, Fly Theater: AI agent finding a showtime and seats and booking them">
 <a class="more" href="https://codingiswine.notion.site/Portfolio-AI-Engineer-KIHOON-SHIN-332c2fb2a73e80beaba8ed9d26729524#438c2fb2a73e80dc903efe819d6e7004" target="_blank" rel="noopener">Read more in the full portfolio (Korean) →</a>
 </details>
@@ -233,25 +233,6 @@ In two internships I built 4 AI PoCs and in-house automation tools, and received
 </article>
 
 <article>
-<h3>Electricity Demand Forecasting for Seoul Districts</h3>
-<p class="meta">Link Campus · 2025.07 ~ 2025.08, revised after leaving · Solo developer</p>
-<div class="pair">
-<figure><img class="shot" loading="lazy" src="img/electricity_result.png" alt="Chart comparing actual and predicted monthly electricity usage in 2024"><figcaption>2024 actual (blue) vs. predicted (orange). Actual usage figures are confidential</figcaption></figure>
-<figure><div class="chart"><div class="bar"><p><span>Baseline SARIMA</span><b>9.72%</b></p><i style="width:100%"></i></div><div class="bar"><p><span>+ Cooling/heating degree days</span><b>5.65%</b></p><i style="width:58.1%"></i></div><div class="bar on"><p><span>AIC-based search</span><b>4.83%</b></p><i style="width:49.7%"></i></div></div><figcaption>Forecast error (MAPE), lower is better. Revised after leaving</figcaption></figure>
-</div>
-<dl><dt>Problem</dt><dd>Buying power in advance is cheaper, but with no way to forecast usage the client was not buying in advance</dd>
-<dt>Solution</dt><dd>SARIMAX time-series model using weather data</dd>
-<dt>Result</dt><dd id="k-mape">Forecast error (MAPE) <b>9.72% → 4.83%</b>, about 50% lower</dd></dl>
-<p class="tech">Python · Pandas · statsmodels · Prophet · XGBoost · TensorFlow</p>
-<p class="code"><a href="https://github.com/codingiswine/electricity_prediction_poc">View code on GitHub</a></p>
-<details><summary>Details and architecture</summary>
-<ul><li>Dropped Random Forest despite its lowest average error, because it underpredicted the summer peak by about 16%</li><li>After leaving, found I had tuned settings on the test set and switched to AIC-based selection</li><li>Limitation: the same test set was used for selection and evaluation; a separate validation period is needed</li></ul>
-<img class="shot" loading="lazy" src="img/1123electricity_architecture.svg" alt="Electricity forecasting architecture">
-<a class="more" href="https://codingiswine.notion.site/Portfolio-AI-Engineer-KIHOON-SHIN-332c2fb2a73e80beaba8ed9d26729524#3a6c2fb2a73e8024a8e3de9b3773fa25" target="_blank" rel="noopener">Read more in the full portfolio (Korean) →</a>
-</details>
-</article>
-
-<article>
 <h3>Nongdam: Auto-Generated Sales Content for Farm Produce</h3>
 <p class="meta">Link Campus · 2025.08 ~ 2025.09 · Solo developer</p>
 <div class="pair">
@@ -267,6 +248,25 @@ In two internships I built 4 AI PoCs and in-house automation tools, and received
 <ul><li>GPT-4o writes the description, then DALL-E 3 creates the image</li><li>Fine-tuned KR-ELECTRA to classify 44 emotions, validation micro-F1 0.6105</li><li>Limitation: the 5 features run separately, and the fine-tuned model is not connected to the review analysis tool</li></ul>
 <img class="shot" loading="lazy" src="img/1123nongdam_architecture.svg" alt="Nongdam architecture">
 <a class="more" href="https://codingiswine.notion.site/Portfolio-AI-Engineer-KIHOON-SHIN-332c2fb2a73e80beaba8ed9d26729524#3a6c2fb2a73e80c89902ee6cb6da62ea" target="_blank" rel="noopener">Read more in the full portfolio (Korean) →</a>
+</details>
+</article>
+
+<article>
+<h3>Electricity Demand Forecasting for Seoul Districts</h3>
+<p class="meta">Link Campus · 2025.07 ~ 2025.08, revised after leaving · Solo developer</p>
+<div class="pair">
+<figure><img class="shot" loading="lazy" src="img/electricity_result.png" alt="Chart comparing actual and predicted monthly electricity usage in 2024"><figcaption>2024 actual (blue) vs. predicted (orange). Actual usage figures are confidential</figcaption></figure>
+<figure><div class="chart"><div class="bar"><p><span>Baseline SARIMA</span><b>9.72%</b></p><i style="width:100%"></i></div><div class="bar"><p><span>+ Cooling/heating degree days</span><b>5.65%</b></p><i style="width:58.1%"></i></div><div class="bar on"><p><span>AIC-based search</span><b>4.83%</b></p><i style="width:49.7%"></i></div></div><figcaption>Forecast error (MAPE), lower is better. Revised after leaving</figcaption></figure>
+</div>
+<dl><dt>Problem</dt><dd>Buying power in advance is cheaper, but with no way to forecast usage the client was not buying in advance</dd>
+<dt>Solution</dt><dd>SARIMAX time-series model using weather data</dd>
+<dt>Result</dt><dd id="k-mape">Forecast error (MAPE) <b>9.72% → 4.83%</b>, about 50% lower</dd></dl>
+<p class="tech">Python · Pandas · statsmodels · Prophet · XGBoost · TensorFlow</p>
+<p class="code"><a href="https://github.com/codingiswine/electricity_prediction_poc">View code on GitHub</a></p>
+<details><summary>Details and architecture</summary>
+<ul><li>Dropped Random Forest despite its lowest average error, because it underpredicted the summer peak by about 16%</li><li>After leaving, found I had tuned settings on the test set and switched to AIC-based selection</li><li>Limitation: the same test set was used for selection and evaluation; a separate validation period is needed</li></ul>
+<img class="shot" loading="lazy" src="img/1123electricity_architecture.svg" alt="Electricity forecasting architecture">
+<a class="more" href="https://codingiswine.notion.site/Portfolio-AI-Engineer-KIHOON-SHIN-332c2fb2a73e80beaba8ed9d26729524#3a6c2fb2a73e8024a8e3de9b3773fa25" target="_blank" rel="noopener">Read more in the full portfolio (Korean) →</a>
 </details>
 </article>
 
