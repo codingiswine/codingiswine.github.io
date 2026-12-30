@@ -50,7 +50,6 @@ footer{padding:32px 0 64px}
 </style>
 </head>
 <body>
-<div class="notice">포트폴리오 최신화 진행 중입니다</div>
 <nav><div class="w"><b class="me"><img src="img/profile.jpg" alt="신기훈 사진" width="36" height="36">KIHOON SHIN</b><a href="index.html">포트폴리오</a><a class="lang" href="resume-en.html" lang="en">EN</a><button onclick="pdfmsg.hidden=!pdfmsg.hidden">PDF로 저장</button></div></nav>
 <p class="pdfmsg" id="pdfmsg" hidden>PDF로 보고 싶으시면 회사명과 담당자 이메일을 적어 <a href="mailto:codingiswine@gmail.com">codingiswine@gmail.com</a>으로 연락 주세요.<br>이력서와 포트폴리오를 PDF로 보내드리겠습니다.</p>
 <main class="w">
@@ -62,7 +61,7 @@ footer{padding:32px 0 64px}
 
 <section><h2>Key<br>Achievements</h2><ul class="num" style="margin-top:0">
 <li><b>AI 서비스 개발</b> LLM·RAG 기반 법령 질의응답 서비스 Law11을 기획부터 개발, AWS EC2 배포 테스트까지 1인 수행</li>
-<li><b>품질 검증</b> 골든셋 정답 오류 13건 교정 후 Top-3 40.0% → 96.7%(벡터 검색 단독), 외부 평가셋 95건을 구축해 시험용 66건 기준 Top-3 <b>40.9% → 69.7%</b></li>
+<li><b>품질 검증</b> 골든셋 정답 오류 13건 교정 후 Reranking 제거, 복수 정답 인정, 법령 용어 매핑으로 Top-3 40.0% → 96.7%(벡터 검색 단독, 법령 재동기화 후 93.3%), 외부 평가셋 95건을 구축해 시험용 66건 기준 Top-3 <b>40.9% → 69.7%</b></li>
 <li><b>LLM 보안</b> 외부 텍스트가 프롬프트에 들어가는 <b>5곳</b>에 인젝션 완화 적용, 다른 사용자의 대화 목록이 보이던 API와 저장형 XSS 차단</li>
 <li><b>AI 에이전트</b> 영화 예매 에이전트(Fly Theater)의 예매 승인을 LLM이 아닌 서버가 판정하도록 설계, 30개 시나리오에서 승인 없는 행동 <b>0건</b>(gpt-5.4 28/30, DB 조회형 구조 기준)</li>
 <li><b>업무 자동화 · 대시보드</b> 한 명 기준 하루 약 6시간 걸리던 운영 업무를 <b>30분</b>으로 단축, 유입/전환 데이터를 웹 대시보드로 구축, 비개발자 동료에게 이관해 퇴사 후에도 사내 사용 중</li>
@@ -94,7 +93,7 @@ footer{padding:32px 0 64px}
 <li>동시 20명 부하테스트 성공률 100%, 자동 테스트 292개, AWS EC2 배포 테스트</li></ul></div>
 <div class="item"><h3><a href="https://github.com/codingiswine/p-day">P의 하루</a></h3><small>2026.12 ~ 진행 중 · 실제 영화관 데이터 기반 영화 추천 · 개인 프로젝트</small><ul>
 <li>실제 롯데시네마 134곳의 회차를 규칙으로 골라 가는 길까지 안내하고, AI는 문장을 칸 값으로 바꾸는 1회만 사용 (극장·시각·좌석 수는 조회 결과 그대로)</li>
-<li>22개 시나리오로 문장 해석 평가: gpt-5.4-mini 22/22, gpt-5.4 15/22 → 비용이 낮은 mini 채택, 에이전트 루프가 필요한 실패 0건이라 루프 없이 유지</li>
+<li>22개 시나리오로 문장 해석 평가: gpt-5.4-mini 21/22 → 수정 후 22/22, gpt-5.4 15/22 → 비용이 낮은 mini 채택, 에이전트 루프가 필요한 실패 0건이라 루프 없이 유지</li>
 <li>실데이터 180건으로 추천 규칙을 20km 안 전수 탐색과 비교해 도착 불가 회차·특별관 코드 누락을 고쳐 정답 포함 74.4% → 83.3%, 가까운 5곳에 없으면 20km로 넓혀 빈 결과 12건 → 0건</li></ul></div>
 <div class="item"><h3><a href="https://github.com/codingiswine/electricity_prediction_poc">서울시 자치구 전력 사용량 예측</a></h3><small>2025.07 ~ 2025.08, 퇴사 후 재정리 · 링크캠퍼스</small><ul>
 <li>평균 오차뿐 아니라 여름 피크를 낮게 예측할 위험까지 따져 모델 선택</li></ul></div>
@@ -102,14 +101,14 @@ footer{padding:32px 0 64px}
 </div></section>
 
 <section><h2>기술</h2><dl>
-<dt>언어</dt><dd>Python, TypeScript</dd>
+<dt>언어</dt><dd>Python, TypeScript, SQL</dd>
 <dt>AI / LLM</dt><dd>RAG, LangGraph, LangChain, Qdrant, OpenAI API</dd>
-<dt>백엔드</dt><dd>FastAPI, SQLAlchemy, Pydantic, PostgreSQL</dd>
+<dt>백엔드</dt><dd>FastAPI, Express, SQLAlchemy, Prisma, Pydantic, PostgreSQL</dd>
 <dt>프론트엔드</dt><dd>React, Vite, Tailwind CSS</dd>
 <dt>인프라</dt><dd>Docker, Nginx, AWS EC2, GitHub Actions, Linux, Git</dd>
-<dt>테스트 / 평가</dt><dd>pytest, RAGAS, LLM-judge, 부하테스트, 장애 주입 테스트</dd>
+<dt>테스트 / 평가</dt><dd>pytest, Jest, RAGAS, LLM-judge, 부하테스트, 장애 주입 테스트</dd>
 <dt>보안</dt><dd>프롬프트 인젝션 완화, 세션 격리, XSS 제거, 레이트리밋</dd>
-<dt>데이터 / ML</dt><dd>Pandas, statsmodels, Prophet, scikit-learn, PyTorch, HuggingFace</dd>
+<dt>데이터 / ML</dt><dd>Pandas, statsmodels, Prophet, scikit-learn, XGBoost, PyTorch, TensorFlow/Keras, HuggingFace</dd>
 <dt>자동화</dt><dd>Selenium, gspread, Google Apps Script, Gradio</dd>
 <dt>지식그래프</dt><dd>rdflib, Protégé, pyvis, SPARQL</dd></dl></section>
 

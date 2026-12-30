@@ -50,7 +50,6 @@ footer{padding:32px 0 64px}
 </style>
 </head>
 <body>
-<div class="notice">Portfolio update in progress</div>
 <nav><div class="w"><b class="me"><img src="img/profile.jpg" alt="Kihoon Shin" width="36" height="36">KIHOON SHIN</b><a href="en.html">Portfolio</a><a class="lang" href="resume.html" lang="ko">KO</a><button onclick="pdfmsg.hidden=!pdfmsg.hidden">Save as PDF</button></div></nav>
 <p class="pdfmsg" id="pdfmsg" hidden>For a PDF copy, please email <a href="mailto:codingiswine@gmail.com">codingiswine@gmail.com</a> with your company name and contact email.<br>I will send my resume and portfolio as PDF files.</p>
 <main class="w">
@@ -62,7 +61,7 @@ footer{padding:32px 0 64px}
 
 <section><h2>Key<br>Achievements</h2><ul class="num" style="margin-top:0">
 <li><b>AI Service Development</b> Built Law11, an LLM/RAG legal Q&amp;A service, solo from planning through development to AWS EC2 deployment testing</li>
-<li><b>Quality Evaluation</b> Fixed 13 wrong answers in the golden set, then Top-3 rose 40.0% → 96.7% (vector search alone); built a 95-question external set, Top-3 on its 66-question test split <b>40.9% → 69.7%</b></li>
+<li><b>Quality Evaluation</b> Fixed 13 wrong answers in the golden set, then removed reranking, accepted multiple correct articles and mapped legal terms: Top-3 40.0% → 96.7% (vector search alone; 93.3% after re-syncing the statutes); built a 95-question external set, Top-3 on its 66-question test split <b>40.9% → 69.7%</b></li>
 <li><b>LLM Security</b> Mitigated prompt injection at the <b>5</b> places where external text enters prompts; closed an API that exposed other users' chat lists and a stored XSS</li>
 <li><b>AI Agent</b> Designed a movie-booking agent (Fly Theater) where the server, not the LLM, decides booking approval; <b>0</b> unapproved actions across 30 scenarios (gpt-5.4 28/30, DB-query version)</li>
 <li><b>Automation · Dashboards</b> Cut daily operations work from about 6 hours to <b>30 minutes</b> per person, built a web dashboard for inflow/conversion data, and handed both off to non-developer colleagues; still in use after I left</li>
@@ -94,7 +93,7 @@ footer{padding:32px 0 64px}
 <li>100% success in a 20-concurrent-user load test, 292 automated tests, AWS EC2 deployment testing</li></ul></div>
 <div class="item"><h3><a href="https://github.com/codingiswine/p-day">P's Day</a></h3><small>2026.12 ~ in progress · Movie picks from real theater data · Personal project</small><ul>
 <li>Picks showtimes at 134 real Lotte Cinemas by rules and adds directions; the AI is called once, only to turn a sentence into form values (theater, time and seats are shown as fetched)</li>
-<li>Evaluated sentence parsing on 22 scenarios: gpt-5.4-mini 22/22, gpt-5.4 15/22, so the cheaper mini is the default; 0 failures needed an agent loop, so there is none</li>
+<li>Evaluated sentence parsing on 22 scenarios: gpt-5.4-mini 21/22 (22/22 after fixes), gpt-5.4 15/22, so the cheaper mini is the default; 0 failures needed an agent loop, so there is none</li>
 <li>Compared the picking rules with an exhaustive search of every theater within 20 km on 180 real-data cases; fixing unreachable picks and missed special-hall codes raised the hit rate from 74.4% to 83.3%, and widening to 20 km when the nearest 5 have nothing cut empty results from 12 to 0</li></ul></div>
 <div class="item"><h3><a href="https://github.com/codingiswine/electricity_prediction_poc">Electricity Demand Forecasting for Seoul Districts</a></h3><small>2025.07 ~ 2025.08, revised after leaving · Link Campus</small><ul>
 <li>Chose the model by weighing not just average error but the risk of underpredicting the summer peak</li></ul></div>
@@ -102,14 +101,14 @@ footer{padding:32px 0 64px}
 </div></section>
 
 <section><h2>Skills</h2><dl>
-<dt>Languages</dt><dd>Python, TypeScript</dd>
+<dt>Languages</dt><dd>Python, TypeScript, SQL</dd>
 <dt>AI / LLM</dt><dd>RAG, LangGraph, LangChain, Qdrant, OpenAI API</dd>
-<dt>Backend</dt><dd>FastAPI, SQLAlchemy, Pydantic, PostgreSQL</dd>
+<dt>Backend</dt><dd>FastAPI, Express, SQLAlchemy, Prisma, Pydantic, PostgreSQL</dd>
 <dt>Frontend</dt><dd>React, Vite, Tailwind CSS</dd>
 <dt>Infrastructure</dt><dd>Docker, Nginx, AWS EC2, GitHub Actions, Linux, Git</dd>
-<dt>Testing</dt><dd>pytest, RAGAS, LLM-judge, load testing, fault injection testing</dd>
+<dt>Testing</dt><dd>pytest, Jest, RAGAS, LLM-judge, load testing, fault injection testing</dd>
 <dt>Security</dt><dd>Prompt injection mitigation, session isolation, XSS removal, rate limiting</dd>
-<dt>Data / ML</dt><dd>Pandas, statsmodels, Prophet, scikit-learn, PyTorch, HuggingFace</dd>
+<dt>Data / ML</dt><dd>Pandas, statsmodels, Prophet, scikit-learn, XGBoost, PyTorch, TensorFlow/Keras, HuggingFace</dd>
 <dt>Automation</dt><dd>Selenium, gspread, Google Apps Script, Gradio</dd>
 <dt>Knowledge Graphs</dt><dd>rdflib, Protégé, pyvis, SPARQL</dd></dl></section>
 
